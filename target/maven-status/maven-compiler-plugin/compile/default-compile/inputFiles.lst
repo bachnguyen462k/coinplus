@@ -20,6 +20,7 @@
 /Users/maccuabach/Documents/GitHub/coinplus/src/main/java/com/crypto/repository/CategoryRepository.java
 /Users/maccuabach/Documents/GitHub/coinplus/src/main/java/com/crypto/dto/ArticleDTO.java
 /Users/maccuabach/Documents/GitHub/coinplus/src/main/java/com/crypto/dto/CoinDTO.java
+/Users/maccuabach/Documents/GitHub/coinplus/src/main/java/com/crypto/controller/AuthController.java
 /Users/maccuabach/Documents/GitHub/coinplus/src/main/java/com/crypto/config/WebConfig.java
 /Users/maccuabach/Documents/GitHub/coinplus/src/main/java/com/crypto/repository/CoinRepository.java
 /Users/maccuabach/Documents/GitHub/coinplus/src/main/java/com/crypto/service/CoinService.java
