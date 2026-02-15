@@ -1,0 +1,78 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: coinplus
+
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/coinplus_db
+    username: admin
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  # Flyway Migration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+  # JPA / Hibernate
+  jpa:
+    open-in-view: false # Performance optimization
+    show-sql: false
+    hibernate:
+      ddl-auto: validate # Production ready: use Flyway for schema changes
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+  # Redis Configuration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000
+
+  # Cache Configuration
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000 # 10 minutes default
+      cache-null-values: false
+      key-prefix: "coinplus:"
+
+  # Thymeleaf Configuration
+  thymeleaf:
+    cache: false # Set to true in prod
+    mode: HTML
+    encoding: UTF-8
+
+  # Internationalization
+  messages:
+    basename: messages
+    encoding: UTF-8
+    cache-duration: 3600
+
+# Application Specific Configuration
+app:
+  sync:
+    interval: 30000 # 30 seconds
+    api-url: https://api.coingecko.com/api/v3
+  seo:
+    default-title: "CoinPlus - Crypto Market & News"
+    default-description: "Latest cryptocurrency news and real-time market data."
+    base-url: "https://coinplus.com"
+
+logging:
+  level:
+    root: INFO
+    com.crypto: DEBUG
+    org.hibernate.SQL: INFO

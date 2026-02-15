@@ -1,0 +1,78 @@
+<header th:fragment="header" class="sticky-top">
+    <!-- Ticker Top (As per design) -->
+    <div th:replace="~{fragments/ticker :: ticker}"></div>
+
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-lg-5">
+            <!-- Brand -->
+            <a class="navbar-brand d-flex align-items-center gap-2 me-5" th:href="@{/}">
+                <div class="bg-primary-custom rounded-2 d-flex align-items-center justify-content-center text-white"
+                    style="width: 32px; height: 32px;">
+                    <i class="fa-solid fa-chart-line fa-sm"></i>
+                </div>
+                <span class="fw-bolder" style="font-size: 1.25rem; letter-spacing: -0.5px;">CRYPTO<span
+                        class="text-primary-custom">PULSE</span></span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Navigation -->
+                <ul class="navbar-nav me-auto gap-lg-4">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/market}">Markets</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/news}">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Analysis</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Academy</a></li>
+                </ul>
+
+                <!-- Right Actions -->
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Search -->
+                    <div class="position-relative d-none d-lg-block">
+                        <i
+                            class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary small"></i>
+                        <input class="form-control bg-card border-theme text-light ps-5 rounded-3 py-2"
+                            style="font-size: 0.875rem; min-width: 250px;" type="search"
+                            placeholder="Search markets, news...">
+                    </div>
+
+                    <!-- Subscribe Button -->
+                    <a href="#newsletter"
+                        class="btn btn-primary-custom text-white fw-bold px-4 py-2 rounded-3 shadow-sm btn-sm"
+                        style="font-size: 0.875rem;">SUBSCRIBE</a>
+
+                    <!-- Theme Toggle -->
+                    <button class="btn btn-link text-secondary p-0 ms-2" id="theme-toggle">
+                        <i class="fa-solid fa-circle-half-stroke fa-lg"></i>
+                    </button>
+
+                    <!-- User Profile -->
+                    <div class="dropdown ms-2">
+                        <a href="#" class="d-block" data-bs-toggle="dropdown">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxz-oZyW-rSoBlOACyBMXBjGLFg-jmXix4O--FVL9ab3kRZK9UkRmhSICA2RPZJ5vHZm4qPG_2uPyAcF4L6DKiCPB9wzvvMBr5yovP_vxFtYox_zo4goRUmqiWhbsbxJW1VQe-jlKuB32ODaLQ7m2QclH1QOBnBoqTfertmzHyebShZvGCym2E3nn7mLnUzEd9udXjl7SdIarF2WzBrHykmS9OUh-ApTIxGakouYU3BASecBnBydQiOLcEDO9Z8xow00Bm3aEjUtI"
+                                class="rounded-circle border border-2 border-theme" width="40" height="40" alt="User">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end bg-card border-theme shadow mt-2">
+                            <li sec:authorize="isAuthenticated()"><a class="dropdown-item text-secondary py-2"
+                                    th:href="@{/profile}">Profile</a></li>
+                            <li sec:authorize="isAuthenticated()">
+                                <hr class="dropdown-divider border-theme">
+                            </li>
+                            <li sec:authorize="isAuthenticated()">
+                                <form th:action="@{/logout}" method="post">
+                                    <button type="submit" class="dropdown-item text-danger py-2">Logout</button>
+                                </form>
+                            </li>
+                            <li sec:authorize="!isAuthenticated()"><a class="dropdown-item text-secondary py-2"
+                                    th:href="@{/login}">Login</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

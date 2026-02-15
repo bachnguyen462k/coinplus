@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CryptoPulse | Professional Market Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f3bbd",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101522",
+                        "success": "#10b981",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-scroll {
+            display: flex;
+            width: max-content;
+            animation: scroll 30s linear infinite;
+        }
+        .ticker-scroll:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<!-- Ticker Bar -->
+<div class="w-full bg-slate-900 border-b border-slate-800 overflow-hidden h-10 flex items-center">
+<div class="ticker-scroll flex items-center gap-8 px-4">
+<!-- Ticker Items Repeated for seamless scroll -->
+<div class="flex items-center gap-2 whitespace-nowrap">
+<span class="text-xs font-bold text-slate-400">BTC/USD</span>
+<span class="text-sm font-medium">$64,210.45</span>
+<span class="text-xs text-success flex items-center"><span class="material-symbols-outlined text-sm">arrow_drop_up</span>1.24%</span>
+</div>
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-700 pl-8">
+<span class="text-xs font-bold text-slate-400">ETH/USD</span>
+<span class="text-sm font-medium">$3,452.12</span>
+<span class="text-xs text-danger flex items-center"><span class="material-symbols-outlined text-sm">arrow_drop_down</span>0.52%</span>
+</div>
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-700 pl-8">
+<span class="text-xs font-bold text-slate-400">SOL/USD</span>
+<span class="text-sm font-medium">$145.89</span>
+<span class="text-xs text-success flex items-center"><span class="material-symbols-outlined text-sm">arrow_drop_up</span>4.31%</span>
+</div>
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-700 pl-8">
+<span class="text-xs font-bold text-slate-400">S&amp;P 500</span>
+<span class="text-sm font-medium">5,432.74</span>
+<span class="text-xs text-success flex items-center"><span class="material-symbols-outlined text-sm">arrow_drop_up</span>0.21%</span>
+</div>
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-700 pl-8">
+<span class="text-xs font-bold text-slate-400">GOLD</span>
+<span class="text-sm font-medium">$2,321.10</span>
+<span class="text-xs text-success flex items-center"><span class="material-symbols-outlined text-sm">arrow_drop_up</span>0.84%</span>
+</div>
+<!-- Duplicate for loop -->
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-700 pl-8">
+<span class="text-xs font-bold text-slate-400">BTC/USD</span>
+<span class="text-sm font-medium">$64,210.45</span>
+<span class="text-xs text-success flex items-center"><span class="material-symbols-outlined text-sm">arrow_drop_up</span>1.24%</span>
+</div>
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-700 pl-8">
+<span class="text-xs font-bold text-slate-400">ETH/USD</span>
+<span class="text-sm font-medium">$3,452.12</span>
+<span class="text-xs text-danger flex items-center"><span class="material-symbols-outlined text-sm">arrow_drop_down</span>0.52%</span>
+</div>
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-700 pl-8">
+<span class="text-xs font-bold text-slate-400">SOL/USD</span>
+<span class="text-sm font-medium">$145.89</span>
+<span class="text-xs text-success flex items-center"><span class="material-symbols-outlined text-sm">arrow_drop_up</span>4.31%</span>
+</div>
+</div>
+</div>
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-background-light dark:bg-background-dark px-6 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-10">
+<div class="flex items-center gap-3 text-primary dark:text-white">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<h2 class="text-xl font-black leading-tight tracking-tighter">CRYPTOPULSE</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors uppercase tracking-wider" href="#">Markets</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors uppercase tracking-wider" href="#">News</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors uppercase tracking-wider" href="#">Analysis</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors uppercase tracking-wider" href="#">Portfolio</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors uppercase tracking-wider" href="#">Academy</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="bg-slate-100 dark:bg-slate-800 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary w-64 placeholder:text-slate-500" placeholder="Search markets, news..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all transform active:scale-95 shadow-lg shadow-primary/20">
+                    SUBSCRIBE
+                </button>
+<div class="size-10 rounded-full border-2 border-slate-200 dark:border-slate-700 bg-cover bg-center" data-alt="User profile avatar circle" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCxz-oZyW-rSoBlOACyBMXBjGLFg-jmXix4O--FVL9ab3kRZK9UkRmhSICA2RPZJ5vHZm4qPG_2uPyAcF4L6DKiCPB9wzvvMBr5yovP_vxFtYox_zo4goRUmqiWhbsbxJW1VQe-jlKuB32ODaLQ7m2QclH1QOBnBoqTfertmzHyebShZvGCym2E3nn7mLnUzEd9udXjl7SdIarF2WzBrHykmS9OUh-ApTIxGakouYU3BASecBnBydQiOLcEDO9Z8xow00Bm3aEjUtI')"></div>
+</div>
+</header><div class="w-full bg-slate-100 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800 overflow-hidden h-8 flex items-center">
+<div class="ticker-scroll flex items-center gap-12 px-4">
+<div class="flex items-center gap-2 whitespace-nowrap">
+<span class="flex h-2 w-2 rounded-full bg-primary"></span>
+<span class="text-[10px] font-black uppercase tracking-widest text-primary">Breaking</span>
+<span class="text-xs font-medium">Bitcoin hits new monthly high of $65k</span>
+</div>
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-200 dark:border-slate-800 pl-12">
+<span class="text-xs font-medium">Ethereum ecosystem sees massive surge in TVL</span>
+</div>
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-200 dark:border-slate-800 pl-12">
+<span class="text-xs font-medium">SEC continues review of spot ETF applications</span>
+</div>
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-200 dark:border-slate-800 pl-12">
+<span class="text-xs font-medium">Global stock markets rally on cooling inflation data</span>
+</div>
+<!-- Duplicate for seamless loop -->
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-200 dark:border-slate-800 pl-12">
+<span class="flex h-2 w-2 rounded-full bg-primary"></span>
+<span class="text-[10px] font-black uppercase tracking-widest text-primary">Breaking</span>
+<span class="text-xs font-medium">Bitcoin hits new monthly high of $65k</span>
+</div>
+<div class="flex items-center gap-2 whitespace-nowrap border-l border-slate-200 dark:border-slate-800 pl-12">
+<span class="text-xs font-medium">Ethereum ecosystem sees massive surge in TVL</span>
+</div>
+</div>
+</div>
+<main class="max-w-7xl mx-auto px-4 md:px-6 py-8">
+<!-- Hero Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+<div class="lg:col-span-8 group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl aspect-[16/9] mb-6">
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent z-10"></div>
+<img alt="Federal Reserve building background" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Abstract visualization of financial markets and federal reserve" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJiBtLO8CcMK31s2Q4xwjZDyezkPYZD4VMjfaNhlt12b-1vF0ImQ7NAnXTV9q82pbFLlNo-YqEGw2VBSVP6a_pgU2FwG31EdnCXkUMdJo9s4O5MUaUzY1oE9dv0FxjwCGBp4bTUx-Z_rhSSos1aOpXXS4aX3Q5gK3ZkvNlLjj-A2LsZOLopwtGxpCRgLfLn_O1X4JMP9t-9f4QZCODt2q00A-IkjEImCdDnmVhmJ2FfAAQFe5VjzeYTubPO-NZJhCHbkF061mHYwg"/>
+<div class="absolute bottom-0 left-0 p-6 md:p-10 z-20 w-full">
+<span class="inline-block bg-primary text-white text-[10px] font-black px-3 py-1 rounded mb-4 uppercase tracking-[0.2em]">Lead Analysis</span>
+<h1 class="text-3xl md:text-5xl font-black text-white leading-[1.1] mb-4 group-hover:underline decoration-primary">Federal Reserve Interest Rate Decision Impact on Crypto</h1>
+<p class="text-slate-200 text-lg max-w-2xl font-medium opacity-90">Why Bitcoin is reacting differently than Gold following the latest FOMC meeting and what it means for your portfolio volatility in Q3.</p>
+<div class="flex items-center gap-4 mt-6">
+<span class="text-white/60 text-sm flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 42 mins ago</span>
+<span class="text-white/60 text-sm flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> By Julian Voss</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Market Pulse Sidebar -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bolt</span> Market Pulse
+                            </h3>
+<div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+<button class="px-3 py-1 text-[10px] font-bold bg-white dark:bg-slate-700 rounded-md shadow-sm">GAINERS</button>
+<button class="px-3 py-1 text-[10px] font-bold text-slate-500">LOSERS</button>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Gainer Row -->
+<div class="flex items-center justify-between group hover:bg-slate-50 dark:hover:bg-slate-800/50 p-2 rounded-lg transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-success/10 rounded-lg flex items-center justify-center text-success">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<div class="font-bold text-sm">PEPE</div>
+<div class="text-[10px] text-slate-500 font-bold">MEMECOIN</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-bold text-success">+18.4%</div>
+<div class="text-[10px] text-slate-400">$0.000014</div>
+</div>
+</div>
+<!-- Gainer Row -->
+<div class="flex items-center justify-between group hover:bg-slate-50 dark:hover:bg-slate-800/50 p-2 rounded-lg transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-success/10 rounded-lg flex items-center justify-center text-success">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<div class="font-bold text-sm">RENDER</div>
+<div class="text-[10px] text-slate-500 font-bold">AI TECH</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-bold text-success">+12.1%</div>
+<div class="text-[10px] text-slate-400">$10.42</div>
+</div>
+</div>
+<!-- Gainer Row -->
+<div class="flex items-center justify-between group hover:bg-slate-50 dark:hover:bg-slate-800/50 p-2 rounded-lg transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-success/10 rounded-lg flex items-center justify-center text-success">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<div class="font-bold text-sm">FET</div>
+<div class="text-[10px] text-slate-500 font-bold">AI AGENT</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-bold text-success">+9.8%</div>
+<div class="text-[10px] text-slate-400">$2.14</div>
+</div>
+</div>
+<!-- Gainer Row -->
+<div class="flex items-center justify-between group hover:bg-slate-50 dark:hover:bg-slate-800/50 p-2 rounded-lg transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-success/10 rounded-lg flex items-center justify-center text-success">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<div class="font-bold text-sm">LINK</div>
+<div class="text-[10px] text-slate-500 font-bold">ORACLE</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-sm font-bold text-success">+7.2%</div>
+<div class="text-[10px] text-slate-400">$18.90</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-xs font-bold text-primary dark:text-slate-300 bg-primary/5 dark:bg-slate-800 rounded-lg hover:bg-primary/10 transition-colors">VIEW FULL MARKET MAP</button>
+</div><!-- Quick News Sidebar Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">flash_on</span> Quick News
+        </h3>
+<span class="flex h-2 w-2 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-danger opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-danger"></span>
+</span>
+</div>
+<div class="space-y-6">
+<div class="group cursor-pointer">
+<div class="text-[10px] text-primary font-black uppercase tracking-wider mb-1">2 mins ago</div>
+<p class="text-sm font-semibold leading-snug group-hover:text-primary transition-colors">MicroStrategy acquires additional 11,931 BTC for approximately $786M</p>
+</div>
+<div class="group cursor-pointer">
+<div class="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">15 mins ago</div>
+<p class="text-sm font-semibold leading-snug group-hover:text-primary transition-colors">Hong Kong Bitcoin ETFs see first major inflow in three weeks</p>
+</div>
+<div class="group cursor-pointer">
+<div class="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">28 mins ago</div>
+<p class="text-sm font-semibold leading-snug group-hover:text-primary transition-colors">Standard Chartered launches spot crypto trading desk for BTC and ETH</p>
+</div>
+<div class="group cursor-pointer">
+<div class="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">1 hour ago</div>
+<p class="text-sm font-semibold leading-snug group-hover:text-primary transition-colors">Solana DEX volume hits record high amid memecoin surge</p>
+</div>
+</div>
+<a class="block text-center mt-6 text-[10px] font-black text-slate-500 hover:text-primary transition-colors uppercase tracking-[0.2em]" href="#">View All Breaking News</a>
+</div>
+<!-- Academy Promo -->
+<div class="bg-primary rounded-xl p-6 text-white relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-xl font-bold mb-2">Master Technical Analysis</h4>
+<p class="text-white/80 text-sm mb-4">Enroll in our free certification course and start trading like a pro.</p>
+<button class="bg-white text-primary px-4 py-2 rounded font-bold text-xs uppercase tracking-wider">Start Learning</button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-white/10 text-9xl">school</span>
+</div>
+</div>
+</div>
+<!-- Recent News Grid -->
+<div class="mb-12">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-2xl font-black flex items-center gap-3">
+<span class="w-2 h-8 bg-primary block rounded-full"></span>
+                        Latest Market Reports
+                    </h2>
+<a class="text-primary font-bold text-sm flex items-center gap-1 hover:underline" href="#">See all news <span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Article Card 1 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-video overflow-hidden">
+<img alt="Tech office building" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Stock market board and high-rise office buildings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSgIBW1IpoPF3ubOMwA1qYQLH15B40JdAjaRqra57Rml4yd3IK9uNQsF3yIb55a3QgMQr27EgshWY_ACDOfRlnEZrK9akiPQCGfm57Rm9IrcEhBACAkumZiEsE_JmqYQFVtS2gkIeaaG5OuJOrk_x5aq-rDWJm3wMuCuHPZL4hu6NmIyDrtm0Bm0qUVcjx0JlgSA14HOgyFROmAcjDV1L6XZ9mlzn4AqH33gQHc4gWKEWQPOKWp1zctoGU-yrQcR6mS3lB3UDb4ao"/>
+<span class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded">REGULATION</span>
+</div>
+<div class="p-6 flex flex-col grow">
+<div class="flex items-center gap-2 text-[10px] text-slate-500 font-bold mb-3 uppercase tracking-wider">
+<span>SEC Watch</span>
+<span>•</span>
+<span>2 hrs ago</span>
+</div>
+<h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors leading-snug">New SEC Regulation Targets Cross-Chain Liquid Staking Protocols</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-6 line-clamp-3">The Commission's latest move could redefine how decentralized finance platforms operate across multiple blockchain networks.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+<span class="text-xs font-semibold">Sarah Jenkins</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary group-hover:translate-x-1 transition-all">arrow_right_alt</span>
+</div>
+</div>
+</div>
+<!-- Article Card 2 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-video overflow-hidden">
+<img alt="Gold bars and bitcoin coins" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of gold bars and physical cryptocurrency coins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTU4HVazfRP0uBcA3EDLjV23_icVTOZuzRUZBP6eRQAmbXLgWnyDcULTqOvdmXTTAe75Lqyth_WJxtAeDQsz8nCeO7hSQ2I5f1FaVFMpxfEG5gqBoIfzSbMgyhgw4UAhihhQ1xkf-WMAfxwnmsiNv6LcsAWYB_IUyKSIu4DzFJt2FuC-Ny_3jq5JASxelYfvaE0I6UihDNozKMMB7RqT6TOVwJ7GrQB4gnG8fLAP4Z82gNDfMt4wL3W4pa3zsu0gOwdGhKpKo2qrE"/>
+<span class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded">METALS</span>
+</div>
+<div class="p-6 flex flex-col grow">
+<div class="flex items-center gap-2 text-[10px] text-slate-500 font-bold mb-3 uppercase tracking-wider">
+<span>Commodities</span>
+<span>•</span>
+<span>4 hrs ago</span>
+</div>
+<h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors leading-snug">Gold Reaches Historical Highs as Inflation Fears Re-emerge in EU</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-6 line-clamp-3">While Bitcoin struggles for stability, traditional safe havens are seeing massive inflows from institutional investors across Europe.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+<span class="text-xs font-semibold">Mark Thompson</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary group-hover:translate-x-1 transition-all">arrow_right_alt</span>
+</div>
+</div>
+</div>
+<!-- Article Card 3 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-video overflow-hidden">
+<img alt="Financial graph on screen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract colorful financial candlestick graph on monitor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClehC6sg8uKoHnpsDh7Yv9SIiH4WMnT8DBLriRL3h3x4sgnYboVIn_SsDDml4R1XGnBQXpz_AsBw2DxFoftrmwc1Op3XL0IpVWRJOBxLLl-691yORCkBNZgt8pRxuecuONI3kVU8gRKHdITQHlicQd8NceMhyPx12YLJB25XjC9WS_tv6wg4FAZ1F-5nA2Au9Rjk7LY8Xb1i7CKjo9qsRwY2qUsZHBRE4VrTBjPlx_aaGH1-eDSt2lB0zQzjIZmspX48NTk8XGOQg"/>
+<span class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded">ETFS</span>
+</div>
+<div class="p-6 flex flex-col grow">
+<div class="flex items-center gap-2 text-[10px] text-slate-500 font-bold mb-3 uppercase tracking-wider">
+<span>Institutional</span>
+<span>•</span>
+<span>Yesterday</span>
+</div>
+<h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors leading-snug">Spot Ethereum ETF: Expectations for Next Week's SEC Deadline</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-6 line-clamp-3">Analysts predict a 60% chance of approval as major asset managers update their final S-1 filings with the commission.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+<span class="text-xs font-semibold">Elena Rossi</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary group-hover:translate-x-1 transition-all">arrow_right_alt</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Newsletter Bar -->
+<div class="bg-slate-200 dark:bg-slate-900 rounded-2xl p-8 md:p-12 border border-slate-300 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="max-w-lg text-center md:text-left">
+<h2 class="text-2xl md:text-3xl font-black mb-3 italic tracking-tight uppercase">THE DAILY PULSE</h2>
+<p class="text-slate-600 dark:text-slate-400 text-lg">Join 250,000+ traders receiving our daily market breakdown. No spam, just alpha.</p>
+</div>
+<div class="flex flex-col sm:flex-row w-full max-w-md gap-3">
+<input class="flex-1 bg-white dark:bg-slate-800 border-none rounded-xl px-5 py-4 focus:ring-2 focus:ring-primary" placeholder="Your best email address" type="email"/>
+<button class="bg-primary hover:bg-primary/90 text-white font-bold px-8 py-4 rounded-xl transition-all shadow-xl shadow-primary/20">JOIN FREE</button>
+</div>
+</div>
+</main>
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark py-12">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12">
+<div class="col-span-2">
+<div class="flex items-center gap-3 text-primary dark:text-white mb-6">
+<div class="size-6 bg-primary rounded-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">monitoring</span>
+</div>
+<h2 class="text-lg font-black leading-tight tracking-tighter uppercase">CRYPTOPULSE</h2>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm max-w-sm leading-relaxed">
+                        Leading provider of real-time crypto and stock market intelligence. Our team of analysts delivers institutional-grade reports to retail investors worldwide.
+                    </p>
+<div class="flex gap-4 mt-8">
+<a class="size-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary transition-all" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="size-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary transition-all" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="size-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary transition-all" href="#"><span class="material-symbols-outlined">contact_support</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-black text-xs uppercase tracking-[0.2em] mb-6">Markets</h4>
+<ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Bitcoin Pricing</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Ethereum Data</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Altcoin Indices</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Forex Pairs</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-black text-xs uppercase tracking-[0.2em] mb-6">Resources</h4>
+<ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Newsletter Archive</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">API Docs</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Market Heatmaps</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Affiliate Program</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-black text-xs uppercase tracking-[0.2em] mb-6">Legal</h4>
+<ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Risk Disclaimer</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-slate-100 dark:border-slate-800 text-center">
+<p class="text-xs text-slate-500 font-medium">© 2024 CryptoPulse Media Group. Financial news is for information purposes only. Trading carries significant risk.</p>
+</div>
+</footer>
+</div>
+</body></html>

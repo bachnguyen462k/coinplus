@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>CryptoPulse | Professional Market Intelligence</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+
+        <!-- Breaking News Bar (Design specific) -->
+        <div class="border-bottom border-theme bg-card py-2 overflow-hidden">
+            <div class="container-fluid px-lg-5">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge bg-primary-custom rounded-pill">BREAKING</span>
+                    <div class="d-flex align-items-center gap-5 text-nowrap"
+                        style="font-size: 0.825rem; font-weight: 500;">
+                        <span>Bitcoin hits new monthly high of $65k</span>
+                        <span class="text-secondary border-start border-theme ps-4">Ethereum ecosystem sees massive
+                            surge in TVL</span>
+                        <span class="text-secondary border-start border-theme ps-4">SEC continues review of spot ETF
+                            applications</span>
+                        <span class="text-secondary border-start border-theme ps-4">Global stock markets rally on
+                            cooling inflation data</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid px-lg-5 py-4"> <!-- Wider container as per design -->
+            <div class="row g-4">
+
+                <!-- Main Content (8 cols) -->
+                <div class="col-lg-8">
+
+                    <!-- Hero Article -->
+                    <div class="hero-card mb-5 shadow-lg group cursor-pointer">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJiBtLO8CcMK31s2Q4xwjZDyezkPYZD4VMjfaNhlt12b-1vF0ImQ7NAnXTV9q82pbFLlNo-YqEGw2VBSVP6a_pgU2FwG31EdnCXkUMdJo9s4O5MUaUzY1oE9dv0FxjwCGBp4bTUx-Z_rhSSos1aOpXXS4aX3Q5gK3ZkvNlLjj-A2LsZOLopwtGxpCRgLfLn_O1X4JMP9t-9f4QZCODt2q00A-IkjEImCdDnmVhmJ2FfAAQFe5VjzeYTubPO-NZJhCHbkF061mHYwg"
+                            class="w-100 h-100 object-fit-cover"
+                            style="filter: brightness(0.8); transition: transform 0.7s ease;" alt="Hero">
+
+                        <div class="hero-overlay d-flex flex-column justify-content-end">
+                            <span class="badge bg-primary-custom mb-3 align-self-start badge-custom">LEAD
+                                ANALYSIS</span>
+                            <h1 class="display-5 fw-bolder mb-3 text-white lh-sm">Federal Reserve Interest Rate Decision
+                                Impact on Crypto</h1>
+                            <p class="h5 fw-medium text-white-50 mb-4" style="max-width: 700px;">Why Bitcoin is reacting
+                                differently than Gold following the latest FOMC meeting and what it means for your
+                                portfolio volatility in Q3.</p>
+                            <div class="d-flex align-items-center text-white-50 small fw-bold">
+                                <i class="fa-regular fa-clock me-2"></i> 42 MINS AGO
+                                <span class="mx-3">•</span>
+                                <i class="fa-regular fa-user me-2"></i> BY JULIAN VOSS
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar (4 cols) -->
+                <div class="col-lg-4">
+                    <!-- Market Pulse -->
+                    <aside class="d-flex flex-column gap-4">
+    <!-- Market Pulse -->
+    <div class="card-custom p-4 border-theme shadow-sm">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h3 class="h5 fw-bold d-flex align-items-center gap-2 m-0 text-primary-custom">
+                <i class="fa-solid fa-bolt"></i> Market Pulse
+            </h3>
+            <div class="btn-group bg-body rounded p-1" role="group">
+                <button type="button" class="btn btn-sm btn-light fw-bold shadow-sm rounded py-1 px-3"
+                    style="font-size: 10px;">GAINERS</button>
+                <button type="button" class="btn btn-sm text-secondary fw-bold py-1 px-3"
+                    style="font-size: 10px;">LOSERS</button>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column gap-3">
+            
+            <!-- Fallback Static Items if empty -->
+            <div class="d-flex align-items-center justify-content-between p-2 rounded hover-bg-card cursor-pointer">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-3 d-flex align-items-center justify-content-center text-success-custom bg-success-custom bg-opacity-10"
+                        style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold text-sm">PEPE</div>
+                        <div class="text-secondary fw-bold" style="font-size: 10px;">MEMECOIN</div>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <div class="fw-bold text-success-custom text-sm">+18.4%</div>
+                    <div class="text-secondary fw-bold" style="font-size: 10px;">$0.000014</div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between p-2 rounded hover-bg-card cursor-pointer">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-3 d-flex align-items-center justify-content-center text-success-custom bg-success-custom bg-opacity-10"
+                        style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold text-sm">RENDER</div>
+                        <div class="text-secondary fw-bold" style="font-size: 10px;">AI TECH</div>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <div class="fw-bold text-success-custom text-sm">+12.1%</div>
+                    <div class="text-secondary fw-bold" style="font-size: 10px;">$10.42</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary-custom bg-opacity-10 text-primary-custom w-100 fw-bold mt-4 py-2"
+            style="font-size: 12px;">VIEW FULL MARKET MAP</button>
+    </div>
+
+    <!-- Quick News -->
+    <div class="card-custom p-4 border-theme shadow-sm">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h3 class="h5 fw-bold d-flex align-items-center gap-2 m-0 text-primary-custom">
+                <i class="fa-solid fa-bolt-lightning"></i> Quick News
+            </h3>
+            <span class="position-relative d-flex h-2 w-2">
+                <span
+                    class="position-absolute d-inline-flex h-100 w-100 rounded-circle bg-danger opacity-75 animate-ping"></span>
+                <span class="position-relative d-inline-flex rounded-circle height-8 width-8 bg-danger"
+                    style="width:8px; height:8px;"></span>
+            </span>
+        </div>
+
+        <div class="d-flex flex-column gap-4">
+            
+            <!-- Fallback -->
+            <div class="group cursor-pointer">
+                <div class="text-primary-custom fw-bold text-uppercase mb-1"
+                    style="font-size: 10px; letter-spacing: 0.1em;">2 MINS AGO</div>
+                <p class="fw-semibold small lh-sm mb-0">MicroStrategy acquires additional 11,931 BTC for approximately
+                    $786M</p>
+            </div>
+            <div class="group cursor-pointer">
+                <div class="text-secondary fw-bold text-uppercase mb-1" style="font-size: 10px; letter-spacing: 0.1em;">
+                    15 MINS AGO</div>
+                <p class="fw-semibold small lh-sm mb-0">Hong Kong Bitcoin ETFs see first major inflow in three weeks</p>
+            </div>
+        </div>
+
+        <a href="#" class="d-block text-center mt-4 fw-black text-secondary hover-text-primary text-uppercase"
+            style="font-size: 10px; letter-spacing: 0.2em;">View All Breaking News</a>
+    </div>
+
+    <!-- Academy Promo Base -->
+    <div class="card-custom border-0 p-4 text-white position-relative overflow-hidden bg-primary-custom">
+        <div class="position-relative z-1">
+            <h4 class="fw-bold mb-2">Master Technical Analysis</h4>
+            <p class="small text-white-50 mb-3">Enroll in our free certification course and start trading like a pro.
+            </p>
+            <button class="btn btn-light text-primary-custom fw-bold btn-sm text-uppercase"
+                style="font-size: 10px; letter-spacing: 0.05em;">Start Learning</button>
+        </div>
+        <i class="fa-solid fa-graduation-cap position-absolute opacity-10"
+            style="font-size: 8rem; bottom: -20px; right: -20px;"></i>
+    </div>
+</aside>
+                </div>
+            </div>
+
+            <!-- Latest Market Reports Section -->
+            <div class="mb-5 mt-4">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-pill bg-primary-custom" style="width: 6px; height: 32px;"></div>
+                        <h2 class="fw-bolder m-0 h3">Latest Market Reports</h2>
+                    </div>
+                    <a href="#" class="text-primary-custom fw-bold text-decoration-none small">See all news <i
+                            class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Report 1 -->
+                    
+
+                    <!-- Static Examples if data is low -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card-custom h-100 border-theme p-0">
+                            <div class="position-relative overflow-hidden">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTU4HVazfRP0uBcA3EDLjV23_icVTOZuzRUZBP6eRQAmbXLgWnyDcULTqOvdmXTTAe75Lqyth_WJxtAeDQsz8nCeO7hSQ2I5f1FaVFMpxfEG5gqBoIfzSbMgyhgw4UAhihhQ1xkf-WMAfxwnmsiNv6LcsAWYB_IUyKSIu4DzFJt2FuC-Ny_3jq5JASxelYfvaE0I6UihDNozKMMB7RqT6TOVwJ7GrQB4gnG8fLAP4Z82gNDfMt4wL3W4pa3zsu0gOwdGhKpKo2qrE"
+                                    class="card-img-top w-100" alt="News">
+                                <span
+                                    class="position-absolute top-0 start-0 m-3 badge bg-black bg-opacity-75 backdrop-blur badge-custom">METALS</span>
+                            </div>
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="d-flex align-items-center gap-2 small fw-bold text-secondary mb-3 text-uppercase"
+                                    style="font-size: 0.7rem;">
+                                    <span>Commodities</span> <span>•</span> <span>4 hrs ago</span>
+                                </div>
+                                <h5 class="card-title fw-bold mb-3 lh-sm"><a href="#" class="text-reset">Gold Reaches
+                                        Historical Highs as Inflation Fears Re-emerge</a></h5>
+                                <p class="card-text text-secondary small mb-4 flex-grow-1">Traditional safe havens are
+                                    seeing massive inflows from institutional investors.</p>
+                                <div class="d-flex align-items-center justify-content-between mt-auto">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="rounded-circle bg-secondary bg-opacity-25"
+                                            style="width: 24px; height: 24px;"></div>
+                                        <span class="small fw-bold text-secondary">Mark Thompson</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right-long text-secondary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card-custom h-100 border-theme p-0">
+                            <div class="position-relative overflow-hidden">
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuClehC6sg8uKoHnpsDh7Yv9SIiH4WMnT8DBLriRL3h3x4sgnYboVIn_SsDDml4R1XGnBQXpz_AsBw2DxFoftrmwc1Op3XL0IpVWRJOBxLLl-691yORCkBNZgt8pRxuecuONI3kVU8gRKHdITQHlicQd8NceMhyPx12YLJB25XjC9WS_tv6wg4FAZ1F-5nA2Au9Rjk7LY8Xb1i7CKjo9qsRwY2qUsZHBRE4VrTBjPlx_aaGH1-eDSt2lB0zQzjIZmspX48NTk8XGOQg"
+                                    class="card-img-top w-100" alt="News">
+                                <span
+                                    class="position-absolute top-0 start-0 m-3 badge bg-black bg-opacity-75 backdrop-blur badge-custom">ETFS</span>
+                            </div>
+                            <div class="card-body p-4 d-flex flex-column">
+                                <div class="d-flex align-items-center gap-2 small fw-bold text-secondary mb-3 text-uppercase"
+                                    style="font-size: 0.7rem;">
+                                    <span>Institutional</span> <span>•</span> <span>Yesterday</span>
+                                </div>
+                                <h5 class="card-title fw-bold mb-3 lh-sm"><a href="#" class="text-reset">Spot Ethereum
+                                        ETF: Expectations for Next Week's SEC Deadline</a></h5>
+                                <p class="card-text text-secondary small mb-4 flex-grow-1">Analysts predict a 60% chance
+                                    of approval as major asset managers update filings.</p>
+                                <div class="d-flex align-items-center justify-content-between mt-auto">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="rounded-circle bg-secondary bg-opacity-25"
+                                            style="width: 24px; height: 24px;"></div>
+                                        <span class="small fw-bold text-secondary">Elena Rossi</span>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-right-long text-secondary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

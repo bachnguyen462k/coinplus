@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" data-bs-theme="dark">
+
+<head th:replace="~{layout/base :: head}">
+    <title>Coin Detail</title>
+</head>
+
+<body>
+    <!-- Header -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="container py-4">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/}" th:text="#{nav.home}">Home</a></li>
+                <li class="breadcrumb-item"><a th:href="@{/market}" th:text="#{nav.market}">Market</a></li>
+                <li class="breadcrumb-item active" aria-current="page" th:text="${coin.name}">Bitcoin</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <!-- Left Column: Info -->
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-4">
+                            <img th:if="${coin.logoUrl}" th:src="${coin.logoUrl}" class="rounded-circle me-3" width="64"
+                                height="64">
+                            <div>
+                                <h1 class="h3 mb-0"><span th:text="${coin.name}">Bitcoin</span> <small
+                                        class="text-muted" th:text="${coin.symbol}">BTC</small></h1>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h2 class="display-4 fw-bold">
+                                $<span
+                                    th:text="${#numbers.formatDecimal(coin.priceUsd, 1, 'COMMA', 2, 'POINT')}">50,000.00</span>
+                            </h2>
+                            <span class="badge rounded-pill fs-6"
+                                th:classappend="${coin.change24h >= 0} ? 'bg-success' : 'bg-danger'">
+                                <i
+                                    th:class="${coin.change24h >= 0} ? 'fa-solid fa-caret-up' : 'fa-solid fa-caret-down'"></i>
+                                <span th:text="${#numbers.formatDecimal(coin.change24h, 1, 2)} + '%'">5.2%</span>
+                            </span>
+                        </div>
+
+                        <hr>
+
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <small class="text-muted text-uppercase fw-bold"
+                                    th:text="#{market.table.marketcap}">Market Cap</small>
+                                <p class="fw-bold mb-0">$<span
+                                        th:text="${#numbers.formatInteger(coin.marketCap, 3, 'COMMA')}">1T</span></p>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted text-uppercase fw-bold" th:text="#{market.table.volume}">Volume
+                                    24h</small>
+                                <p class="fw-bold mb-0">$<span
+                                        th:text="${#numbers.formatInteger(coin.volume24h, 3, 'COMMA')}">50B</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Chart (Placeholder) -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">Price Chart (7 Days)</h4>
+                        <div class="bg-light d-flex align-items-center justify-content-center text-muted"
+                            style="height: 400px;">
+                            <i class="fa-solid fa-chart-area fa-3x me-3"></i>
+                            <span>Interactive Chart Placeholder (Use Chart.js or ApexCharts here)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h4 class="card-title">About <span th:text="${coin.name}">Bitcoin</span></h4>
+                        <p class="card-text" th:text="${coin.description}">Description...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Newsletter -->
+    <div th:replace="~{fragments/newsletter :: newsletter}"></div>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <!-- Scripts -->
+    <div th:replace="~{layout/base :: scripts}"></div>
+</body>
+
+</html>

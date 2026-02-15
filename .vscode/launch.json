@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-CryptoApplication<coinplus>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.crypto.CryptoApplication",
+            "projectName": "coinplus",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" data-bs-theme="dark">
+
+<head th:replace="~{layout/base :: head}">
+    <title>News Detail</title>
+</head>
+
+<body>
+    <!-- Header -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a th:href="@{/}" th:text="#{nav.home}">Home</a></li>
+                        <li class="breadcrumb-item"><a th:href="@{/news}" th:text="#{nav.news}">News</a></li>
+                        <li class="breadcrumb-item active" aria-current="page" th:text="${article.title}">Title</li>
+                    </ol>
+                </nav>
+
+                <article class="bg-white p-5 rounded shadow-sm text-dark">
+                    <header class="mb-4">
+                        <h1 class="fw-bolder mb-1" th:text="${article.title}">Article Title</h1>
+                        <div class="text-muted fst-italic mb-2">
+                            <span th:text="#{news.published}">Published on</span>
+                            <span th:text="${#temporals.format(article.publishedAt, 'MMMM d, yyyy')}">January 1,
+                                2024</span>
+                        </div>
+                        <div th:if="${article.tags}" class="mb-2">
+                            <span th:each="tag : ${article.tags}"
+                                class="badge bg-secondary text-decoration-none link-light me-1"
+                                th:text="${tag}">Tag</span>
+                        </div>
+                    </header>
+
+                    <figure class="mb-4" th:if="${article.thumbnailUrl}">
+                        <img class="img-fluid rounded" th:src="${article.thumbnailUrl}" alt="Thumbnail" />
+                    </figure>
+
+                    <section class="mb-5">
+                        <p class="fs-5 mb-4" th:utext="${article.content}">Content...</p>
+                    </section>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Newsletter -->
+    <div th:replace="~{fragments/newsletter :: newsletter}"></div>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <!-- Scripts -->
+    <div th:replace="~{layout/base :: scripts}"></div>
+</body>
+
+</html>
