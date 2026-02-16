@@ -32,7 +32,8 @@
         </nav>
     </div>
     <!-- Portfolio Widget -->
-    <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-800 shadow-xl">
+    <div
+        class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-xl">
         <div class="flex items-center justify-between mb-4">
             <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Portfolio</span>
             <span class="material-symbols-outlined text-sm text-primary">account_balance_wallet</span>
@@ -52,7 +53,7 @@
                 <span class="text-[10px] font-bold" th:text="${coin.symbol}">BTC</span>
                 <span class="text-[10px]"
                     th:classappend="${coin.change24h != null and coin.change24h >= 0} ? 'text-success' : 'text-danger'"
-                    th:text="${coin.change24h != null} ? ((coin.change24h >= 0 ? '+' : '') + ${#numbers.formatDecimal(coin.change24h, 1, 1)} + '%') : '0.0%'">+1.2%</span>
+                    th:text="${coin.change24h != null ? ((coin.change24h >= 0 ? '+' : '') + #numbers.formatDecimal(coin.change24h, 1, 1) + '%') : '0.0%'}">+1.2%</span>
             </div>
         </div>
     </div>

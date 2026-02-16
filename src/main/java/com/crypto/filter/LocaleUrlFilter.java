@@ -57,18 +57,46 @@ public class LocaleUrlFilter extends OncePerRequestFilter {
             localeResolver.setLocale(request, response, locale);
             LocaleContextHolder.setLocale(locale);
 
-            // 3. Localized path mapping (Simple translation)
+            // 3. Localized path mapping (Smart translation)
             // Example: /vi/bai-viet -> /news
             String internalPath = path;
+
+            // Define reserved paths that should NOT be treated as articles
+            List<String> reservedPaths = Arrays.asList(
+                    "/login", "/dang-nhap",
+                    "/register", "/dang-ky",
+                    "/market", "/thi-truong",
+                    "/dashboard", "/static", "/assets", "/favicon.ico");
+
             if (lang.equals("vi")) {
-                if (path.startsWith("/bai-viet")) {
-                    internalPath = "/news" + path.substring(9);
-                } else if (path.startsWith("/thi-truong")) {
+                if (path.startsWith("/thi-truong")) {
                     internalPath = "/market" + path.substring(11);
+                } else if (path.startsWith("/dang-nhap")) {
+                    internalPath = "/login";
+                } else if (path.startsWith("/dang-ky")) {
+                    internalPath = "/register";
+                } else {
+                    // Check if it's a reserved path or root
+                    boolean isReserved = reservedPaths.stream().anyMatch(path::startsWith);
+                    if (!isReserved && !path.equals("/") && path.length() > 1) {
+                        // Assume it's an article slug: /vi/slug -> /news/slug
+                        internalPath = "/news" + path;
+                    }
+                }
+            } else {
+                // English logic
+                if (!path.startsWith("/market") && !path.startsWith("/login") && !path.startsWith("/register")
+                        && !path.equals("/") && path.length() > 1) {
+                    // Check if it's likely an article (not reserved)
+                    boolean isReserved = reservedPaths.stream().anyMatch(path::startsWith);
+                    if (!isReserved) {
+                        internalPath = "/news" + path;
+                    }
                 }
             }
 
             final String finalInternalPath = internalPath;
+            System.out.println("LocaleUrlFilter: Forwarding " + requestURI + " to " + finalInternalPath);
             HttpServletRequestWrapper wrappedRequest = new HttpServletRequestWrapper(request) {
                 @Override
                 public String getRequestURI() {

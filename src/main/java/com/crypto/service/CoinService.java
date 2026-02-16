@@ -22,6 +22,7 @@ public class CoinService {
     @Transactional(readOnly = true)
     @Cacheable(value = "topCoins", key = "#pageable.pageNumber + '-' + #pageable.sort.toString()")
     public java.util.List<CoinDTO> getTopCoinsList(Pageable pageable) {
+        System.out.println("CoinService: Fetching top coins for page " + pageable.getPageNumber());
         return coinRepository.findAll(pageable)
                 .map(coinMapper::toDto)
                 .getContent();

@@ -46,6 +46,7 @@ public class HomeController {
         List<ArticleDTO> latestNewsList = java.util.Collections.emptyList();
         try {
             latestNewsList = articleService.getLatestNewsList(PageRequest.of(0, 6));
+            System.out.println("HomeController: Fetched " + latestNewsList.size() + " articles.");
         } catch (Exception e) {
             System.err.println("Error fetching news: " + e.getMessage());
         }
