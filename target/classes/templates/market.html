@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    th:lang="${lang} ?: 'en'" data-bs-theme="dark">
+
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="container py-5">
+        <!-- Market Hero -->
+        <section class="py-5 border-bottom border-theme bg-card rounded-4 mb-4">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <nav aria-label="breadcrumb" class="mb-3">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a th:href="@{${langPrefix} + '/'}">[[#{nav.home}]]</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">[[#{nav.market}]]</li>
+                            </ol>
+                        </nav>
+                        <h1 class="fw-black mb-2">[[#{nav.market}]]</h1>
+                        <p class="text-secondary mb-0">Theo dõi dữ liệu thị trường trực tiếp của hơn 10,000+ tài sản
+                            tiền điện tử.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Market Table Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="card card-custom border-0 shadow-sm p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="text-secondary x-small fw-bold text-uppercase">
+                                <tr>
+                                    <th class="ps-0" style="width: 50px;">#</th>
+                                    <th>Tên</th>
+                                    <th class="text-end">Giá</th>
+                                    <th class="text-end">24h %</th>
+                                    <th class="text-end d-none d-lg-table-cell">Vốn hóa</th>
+                                    <th class="text-end d-none d-md-table-cell">Khối lượng (24h)</th>
+                                </tr>
+                            </thead>
+                            <tbody th:if="${coins != null && !coins.isEmpty()}">
+                                <tr th:each="coin, iter : ${coins.content}" class="cursor-pointer"
+                                    th:onclick="|window.location.href='@{${langPrefix} + '/coin/' + ${coin.slug}}'|">
+                                    <td class="ps-0 text-secondary"
+                                        th:text="${iter.count + (coins.number * coins.size)}">1</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img th:src="${coin.imageUrl}" width="32" height="32" class="rounded-circle"
+                                                th:alt="${coin.name}">
+                                            <div>
+                                                <div class="fw-bold" th:text="${coin.name}">Bitcoin</div>
+                                                <div class="x-small text-secondary" th:text="${coin.symbol}">BTC</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-bold"
+                                        th:text="${'$' + #numbers.formatDecimal(coin.currentPrice?.price ?: 0, 1, 'COMMA', 2, 'POINT')}">
+                                        $64,210.45</td>
+                                    <td class="text-end"
+                                        th:classappend="${(coin.currentPrice?.change24h ?: 0) >= 0 ? 'text-success-custom' : 'text-danger-custom'}">
+                                        <i class="fas"
+                                            th:classappend="${(coin.currentPrice?.change24h ?: 0) >= 0 ? 'fa-caret-up' : 'fa-caret-down'}"></i>
+                                        <span
+                                            th:text="${#numbers.formatDecimal(T(java.lang.Math).abs(coin.currentPrice?.change24h ?: 0), 1, 2) + '%'}">1.24%</span>
+                                    </td>
+                                    <td class="text-end d-none d-lg-table-cell text-secondary"
+                                        th:text="${'$' + #numbers.formatInteger(coin.currentPrice?.marketCap ?: 0, 1, 'COMMA')}">
+                                        $1.2T</td>
+                                    <td class="text-end d-none d-md-table-cell text-secondary"
+                                        th:text="${'$' + #numbers.formatInteger(coin.currentPrice?.totalVolume ?: 0, 1, 'COMMA')}">
+                                        $34.5B</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div th:if="${coins.totalPages > 1}" class="mt-4 d-flex justify-content-center">
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination">
+                                <li class="page-item" th:classappend="${coins.first} ? 'disabled'">
+                                    <a class="page-link"
+                                        th:href="@{${langPrefix} + '/market'(page=${coins.number - 1})}"
+                                        aria-label="Previous">
+                                        <span aria-hidden="true">&laquo;</span>
+                                    </a>
+                                </li>
+                                <li th:each="i : ${#numbers.sequence(0, coins.totalPages - 1)}" class="page-item"
+                                    th:classappend="${i == coins.number} ? 'active'">
+                                    <a class="page-link" th:href="@{${langPrefix} + '/market'(page=${i})}"
+                                        th:text="${i + 1}">1</a>
+                                </li>
+                                <li class="page-item" th:classappend="${coins.last} ? 'disabled'">
+                                    <a class="page-link"
+                                        th:href="@{${langPrefix} + '/market'(page=${coins.number + 1})}"
+                                        aria-label="Next">
+                                        <span aria-hidden="true">&raquo;</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.crypto:coinplus >-------------------------
+[INFO] Building coinplus 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.3:run (default-cli) > test-compile @ coinplus >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ coinplus ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 18 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ coinplus ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ coinplus ---
+[INFO] skip non existing resourceDirectory /Users/maccuabach/Documents/GitHub/coinplus/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ coinplus ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< spring-boot:3.2.3:run (default-cli) < test-compile @ coinplus <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.3:run (default-cli) @ coinplus ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.3)
+
+2026-02-15T18:09:54.450+07:00  INFO 82895 --- [coinplus] [           main] com.crypto.CryptoApplication             : Starting CryptoApplication using Java 21.0.9 with PID 82895 (/Users/maccuabach/Documents/GitHub/coinplus/target/classes started by maccuabach in /Users/maccuabach/Documents/GitHub/coinplus)
+2026-02-15T18:09:54.451+07:00 DEBUG 82895 --- [coinplus] [           main] com.crypto.CryptoApplication             : Running with Spring Boot v3.2.3, Spring v6.1.4
+2026-02-15T18:09:54.451+07:00  INFO 82895 --- [coinplus] [           main] com.crypto.CryptoApplication             : No active profile set, falling back to 1 default profile: "default"
+2026-02-15T18:09:54.692+07:00  INFO 82895 --- [coinplus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-02-15T18:09:54.693+07:00  INFO 82895 --- [coinplus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-15T18:09:54.748+07:00  INFO 82895 --- [coinplus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 52 ms. Found 7 JPA repository interfaces.
+2026-02-15T18:09:54.754+07:00  INFO 82895 --- [coinplus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-02-15T18:09:54.755+07:00  INFO 82895 --- [coinplus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-02-15T18:09:54.760+07:00  INFO 82895 --- [coinplus] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.crypto.repository.ArticleRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-15T18:09:54.760+07:00  INFO 82895 --- [coinplus] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.crypto.repository.CategoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-15T18:09:54.760+07:00  INFO 82895 --- [coinplus] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.crypto.repository.CoinPriceRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-15T18:09:54.761+07:00  INFO 82895 --- [coinplus] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.crypto.repository.CoinRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-15T18:09:54.761+07:00  INFO 82895 --- [coinplus] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.crypto.repository.PriceHistoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-15T18:09:54.761+07:00  INFO 82895 --- [coinplus] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.crypto.repository.TagRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-15T18:09:54.761+07:00  INFO 82895 --- [coinplus] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.crypto.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-15T18:09:54.761+07:00  INFO 82895 --- [coinplus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 0 Redis repository interfaces.
+2026-02-15T18:09:54.959+07:00  INFO 82895 --- [coinplus] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-02-15T18:09:54.964+07:00  INFO 82895 --- [coinplus] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-15T18:09:54.964+07:00  INFO 82895 --- [coinplus] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-02-15T18:09:54.983+07:00  INFO 82895 --- [coinplus] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-02-15T18:09:54.983+07:00  INFO 82895 --- [coinplus] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 517 ms
+2026-02-15T18:09:55.115+07:00  INFO 82895 --- [coinplus] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-15T18:09:55.131+07:00  INFO 82895 --- [coinplus] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-02-15T18:09:55.139+07:00  INFO 82895 --- [coinplus] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-02-15T18:09:55.197+07:00  INFO 82895 --- [coinplus] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-15T18:09:55.204+07:00  INFO 82895 --- [coinplus] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-15T18:09:55.275+07:00  INFO 82895 --- [coinplus] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7b4619a3
+2026-02-15T18:09:55.275+07:00  INFO 82895 --- [coinplus] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-02-15T18:09:55.787+07:00  INFO 82895 --- [coinplus] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-15T18:09:55.855+07:00  INFO 82895 --- [coinplus] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-15T18:09:56.050+07:00  WARN 82895 --- [coinplus] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'securityConfig' defined in file [/Users/maccuabach/Documents/GitHub/coinplus/target/classes/com/crypto/config/SecurityConfig.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'customUserDetailsService' defined in file [/Users/maccuabach/Documents/GitHub/coinplus/target/classes/com/crypto/security/CustomUserDetailsService.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'userService' defined in file [/Users/maccuabach/Documents/GitHub/coinplus/target/classes/com/crypto/service/UserService.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'securityConfig': Requested bean is currently in creation: Is there an unresolvable circular reference?
+2026-02-15T18:09:56.050+07:00  INFO 82895 --- [coinplus] [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-15T18:09:56.052+07:00  INFO 82895 --- [coinplus] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-02-15T18:09:56.054+07:00  INFO 82895 --- [coinplus] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-02-15T18:09:56.068+07:00  INFO 82895 --- [coinplus] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-02-15T18:09:56.073+07:00  INFO 82895 --- [coinplus] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-02-15T18:09:56.080+07:00 ERROR 82895 --- [coinplus] [           main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The dependencies of some of the beans in the application context form a cycle:
+
+┌─────┐
+|  securityConfig defined in file [/Users/maccuabach/Documents/GitHub/coinplus/target/classes/com/crypto/config/SecurityConfig.class]
+↑     ↓
+|  customUserDetailsService defined in file [/Users/maccuabach/Documents/GitHub/coinplus/target/classes/com/crypto/security/CustomUserDetailsService.class]
+↑     ↓
+|  userService defined in file [/Users/maccuabach/Documents/GitHub/coinplus/target/classes/com/crypto/service/UserService.class]
+└─────┘
+
+
+Action:
+
+Relying upon circular references is discouraged and they are prohibited by default. Update your application to remove the dependency cycle between beans. As a last resort, it may be possible to break the cycle automatically by setting spring.main.allow-circular-references to true.
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.384 s
+[INFO] Finished at: 2026-02-15T18:09:57+07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.2.3:run (default-cli) on project coinplus: Process terminated with exit code: 1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

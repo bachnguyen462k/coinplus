@@ -1,6 +1,7 @@
 package com.crypto.mapper;
 
 import com.crypto.dto.ArticleDTO;
+import com.crypto.dto.CategoryDTO;
 import com.crypto.entity.Article;
 import com.crypto.entity.ArticleTranslation;
 import com.crypto.entity.Tag;
@@ -15,6 +16,7 @@ import java.util.stream.Collectors;
 @Mapper(componentModel = "spring")
 public interface ArticleMapper {
 
+    @Mapping(source = "article.category", target = "category")
     @Mapping(source = "article.category.code", target = "categoryCode")
     @Mapping(source = "article.tags", target = "tags", qualifiedByName = "mapTags")
     @Mapping(target = "title", expression = "java(getTranslation(article, lang).getTitle())")

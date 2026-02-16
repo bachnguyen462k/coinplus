@@ -9,10 +9,9 @@ public class SlugUtil {
     private static final Pattern NONLATIN = Pattern.compile("[^\\w-]");
     private static final Pattern WHITESPACE = Pattern.compile("[\\s]");
 
-    public static String toSlug(String input) {
-        if (input == null) {
-            throw new IllegalArgumentException("Input cannot be null");
-        }
+    public static String makeSlug(String input) {
+        if (input == null)
+            throw new IllegalArgumentException();
 
         String nowhitespace = WHITESPACE.matcher(input).replaceAll("-");
         String normalized = Normalizer.normalize(nowhitespace, Normalizer.Form.NFD);

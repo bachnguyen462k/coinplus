@@ -1,78 +1,130 @@
-<header th:fragment="header" class="sticky-top">
-    <!-- Ticker Top (As per design) -->
-    <div th:replace="~{fragments/ticker :: ticker}"></div>
-
-    <!-- Main Navbar -->
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid px-lg-5">
-            <!-- Brand -->
-            <a class="navbar-brand d-flex align-items-center gap-2 me-5" th:href="@{/}">
-                <div class="bg-primary-custom rounded-2 d-flex align-items-center justify-content-center text-white"
-                    style="width: 32px; height: 32px;">
-                    <i class="fa-solid fa-chart-line fa-sm"></i>
-                </div>
-                <span class="fw-bolder" style="font-size: 1.25rem; letter-spacing: -0.5px;">CRYPTO<span
-                        class="text-primary-custom">PULSE</span></span>
-            </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <!-- Navigation -->
-                <ul class="navbar-nav me-auto gap-lg-4">
-                    <li class="nav-item"><a class="nav-link" th:href="@{/market}">Markets</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/news}">News</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Analysis</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Portfolio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Academy</a></li>
-                </ul>
-
-                <!-- Right Actions -->
-                <div class="d-flex align-items-center gap-3">
-                    <!-- Search -->
-                    <div class="position-relative d-none d-lg-block">
-                        <i
-                            class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary small"></i>
-                        <input class="form-control bg-card border-theme text-light ps-5 rounded-3 py-2"
-                            style="font-size: 0.875rem; min-width: 250px;" type="search"
-                            placeholder="Search markets, news...">
-                    </div>
-
-                    <!-- Subscribe Button -->
-                    <a href="#newsletter"
-                        class="btn btn-primary-custom text-white fw-bold px-4 py-2 rounded-3 shadow-sm btn-sm"
-                        style="font-size: 0.875rem;">SUBSCRIBE</a>
-
-                    <!-- Theme Toggle -->
-                    <button class="btn btn-link text-secondary p-0 ms-2" id="theme-toggle">
-                        <i class="fa-solid fa-circle-half-stroke fa-lg"></i>
-                    </button>
-
-                    <!-- User Profile -->
-                    <div class="dropdown ms-2">
-                        <a href="#" class="d-block" data-bs-toggle="dropdown">
-                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxz-oZyW-rSoBlOACyBMXBjGLFg-jmXix4O--FVL9ab3kRZK9UkRmhSICA2RPZJ5vHZm4qPG_2uPyAcF4L6DKiCPB9wzvvMBr5yovP_vxFtYox_zo4goRUmqiWhbsbxJW1VQe-jlKuB32ODaLQ7m2QclH1QOBnBoqTfertmzHyebShZvGCym2E3nn7mLnUzEd9udXjl7SdIarF2WzBrHykmS9OUh-ApTIxGakouYU3BASecBnBydQiOLcEDO9Z8xow00Bm3aEjUtI"
-                                class="rounded-circle border border-2 border-theme" width="40" height="40" alt="User">
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end bg-card border-theme shadow mt-2">
-                            <li sec:authorize="isAuthenticated()"><a class="dropdown-item text-secondary py-2"
-                                    th:href="@{/profile}">Profile</a></li>
-                            <li sec:authorize="isAuthenticated()">
-                                <hr class="dropdown-divider border-theme">
-                            </li>
-                            <li sec:authorize="isAuthenticated()">
-                                <form th:action="@{/logout}" method="post">
-                                    <button type="submit" class="dropdown-item text-danger py-2">Logout</button>
-                                </form>
-                            </li>
-                            <li sec:authorize="!isAuthenticated()"><a class="dropdown-item text-secondary py-2"
-                                    th:href="@{/login}">Login</a></li>
-                        </ul>
-                    </div>
-                </div>
+<div th:fragment="header" class="flex flex-col">
+    <!-- Ticker Bar -->
+    <div class="w-full bg-slate-900 border-b border-slate-800 overflow-hidden h-10 flex items-center">
+        <div class="ticker-scroll flex items-center gap-8 px-4">
+            <!-- Ticker Items Loop -->
+            <div th:each="coin : ${tickerData}" class="flex items-center gap-2 whitespace-nowrap">
+                <span class="text-xs font-bold text-slate-400" th:text="${coin.symbol}">BTC/USD</span>
+                <span class="text-sm font-medium"
+                    th:text="${coin.priceUsd != null} ? '$' + ${#numbers.formatDecimal(coin.priceUsd, 1, 2)} : 'N/A'">$64,210.45</span>
+                <span class="text-xs flex items-center"
+                    th:classappend="${coin.change24h != null and coin.change24h >= 0} ? 'text-success' : 'text-danger'">
+                    <span class="material-symbols-outlined text-sm"
+                        th:text="${coin.change24h != null and coin.change24h >= 0} ? 'arrow_drop_up' : 'arrow_drop_down'">arrow_drop_up</span>
+                    <span
+                        th:text="${coin.change24h != null} ? ${#numbers.formatDecimal(T(java.lang.Math).abs(coin.change24h), 1, 2)} + '%' : '0.00%'">1.24%</span>
+                </span>
+                <!-- Vertical Separator (Simulated by border-l in next item, or just spacing) -->
+            </div>
+            <!-- Duplicate for loop (simplified simulation) -->
+            <div th:each="coin : ${tickerData}" class="flex items-center gap-2 whitespace-nowrap">
+                <span class="text-xs font-bold text-slate-400" th:text="${coin.symbol}">BTC/USD</span>
+                <span class="text-sm font-medium"
+                    th:text="${coin.priceUsd != null} ? '$' + ${#numbers.formatDecimal(coin.priceUsd, 1, 2)} : 'N/A'">$64,210.45</span>
+                <span class="text-xs flex items-center"
+                    th:classappend="${coin.change24h != null and coin.change24h >= 0} ? 'text-success' : 'text-danger'">
+                    <span class="material-symbols-outlined text-sm"
+                        th:text="${coin.change24h != null and coin.change24h >= 0} ? 'arrow_drop_up' : 'arrow_drop_down'">arrow_drop_up</span>
+                    <span
+                        th:text="${coin.change24h != null} ? ${#numbers.formatDecimal(T(java.lang.Math).abs(coin.change24h), 1, 2)} + '%' : '0.00%'">1.24%</span>
+                </span>
             </div>
         </div>
-    </nav>
-</header>
+    </div>
+
+    <!-- Main Header -->
+    <header
+        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-background-light dark:bg-background-dark px-6 py-4 sticky top-0 z-50">
+        <div class="flex items-center gap-10">
+            <a th:href="@{${langPrefix} + '/'}" class="flex items-center gap-3 text-primary dark:text-white group">
+                <div
+                    class="size-8 bg-primary rounded-lg flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined">monitoring</span>
+                </div>
+                <h2 class="text-xl font-black leading-tight tracking-tighter">CRYPTOPULSE</h2>
+            </a>
+            <nav class="hidden lg:flex items-center gap-8">
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors uppercase tracking-wider"
+                    th:href="@{${langPrefix} + #{path.market}}">Markets</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors uppercase tracking-wider"
+                    th:href="@{${langPrefix} + #{path.news}}">News</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors uppercase tracking-wider"
+                    href="#">Analysis</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors uppercase tracking-wider"
+                    href="#">Portfolio</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-white text-sm font-semibold transition-colors uppercase tracking-wider"
+                    href="#">Academy</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <!-- Theme Toggle -->
+            <button onclick="toggleTheme()"
+                class="text-slate-500 hover:text-primary transition-colors p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+                <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+                <span class="material-symbols-outlined hidden dark:inline">light_mode</span>
+            </button>
+
+            <!-- Language Switcher -->
+            <div class="relative group">
+                <button
+                    class="flex items-center gap-1 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-primary uppercase">
+                    <span th:text="${#locale.language}">EN</span>
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+                </button>
+                <div
+                    class="absolute right-0 mt-2 w-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 overflow-hidden">
+                    <a th:href="@{'/en' + ${currentPath}}"
+                        class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">English</a>
+                    <a th:href="@{'/vi' + ${currentPath}}"
+                        class="block px-4 py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">Tiếng Việt</a>
+                </div>
+            </div>
+
+            <div class="relative hidden md:block ml-2">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+                <input
+                    class="bg-slate-100 dark:bg-slate-800 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary w-64 placeholder:text-slate-500"
+                    placeholder="Search markets, news..." type="text" />
+            </div>
+            <button
+                class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all transform active:scale-95 shadow-lg shadow-primary/20">
+                SUBSCRIBE
+            </button>
+        </div>
+    </header>
+
+    <!-- Global Breaking News (if available) -->
+    <div
+        class="w-full bg-slate-100 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800 overflow-hidden h-8 flex items-center">
+        <div class="ticker-scroll flex items-center gap-12 px-4">
+            <!-- Breaking Item 1 -->
+            <div class="flex items-center gap-2 whitespace-nowrap">
+                <span class="flex h-2 w-2 rounded-full bg-primary"></span>
+                <span class="text-[10px] font-black uppercase tracking-widest text-primary">Breaking</span>
+                <span class="text-xs font-medium">Bitcoin hits new monthly high of $65k</span>
+            </div>
+            <!-- Breaking Item 2 -->
+            <div
+                class="flex items-center gap-2 whitespace-nowrap border-l border-slate-200 dark:border-slate-800 pl-12">
+                <span class="text-xs font-medium">Ethereum ecosystem sees massive surge in TVL</span>
+            </div>
+            <!-- Breaking Item 3 -->
+            <div
+                class="flex items-center gap-2 whitespace-nowrap border-l border-slate-200 dark:border-slate-800 pl-12">
+                <span class="text-xs font-medium">SEC continues review of spot ETF applications</span>
+            </div>
+            <!-- Duplicate for loop -->
+            <div
+                class="flex items-center gap-2 whitespace-nowrap border-l border-slate-200 dark:border-slate-800 pl-12">
+                <span class="flex h-2 w-2 rounded-full bg-primary"></span>
+                <span class="text-[10px] font-black uppercase tracking-widest text-primary">Breaking</span>
+                <span class="text-xs font-medium">Bitcoin hits new monthly high of $65k</span>
+            </div>
+            <div
+                class="flex items-center gap-2 whitespace-nowrap border-l border-slate-200 dark:border-slate-800 pl-12">
+                <span class="text-xs font-medium">Ethereum ecosystem sees massive surge in TVL</span>
+            </div>
+        </div>
+    </div>
+</div>

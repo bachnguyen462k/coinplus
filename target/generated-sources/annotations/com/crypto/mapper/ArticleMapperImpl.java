@@ -1,6 +1,7 @@
 package com.crypto.mapper;
 
 import com.crypto.dto.ArticleDTO;
+import com.crypto.dto.CategoryDTO;
 import com.crypto.entity.Article;
 import com.crypto.entity.Category;
 import javax.annotation.processing.Generated;
@@ -8,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-02-15T17:47:01+0700",
+    date = "2026-02-16T22:20:55+0700",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.9 (Homebrew)"
 )
 @Component
@@ -23,6 +24,7 @@ public class ArticleMapperImpl implements ArticleMapper {
         ArticleDTO articleDTO = new ArticleDTO();
 
         if ( article != null ) {
+            articleDTO.setCategory( categoryToCategoryDTO( article.getCategory() ) );
             articleDTO.setCategoryCode( articleCategoryCode( article ) );
             articleDTO.setTags( mapTags( article.getTags() ) );
             articleDTO.setId( article.getId() );
@@ -35,6 +37,19 @@ public class ArticleMapperImpl implements ArticleMapper {
         articleDTO.setContent( getTranslation(article, lang).getContent() );
 
         return articleDTO;
+    }
+
+    protected CategoryDTO categoryToCategoryDTO(Category category) {
+        if ( category == null ) {
+            return null;
+        }
+
+        CategoryDTO.CategoryDTOBuilder categoryDTO = CategoryDTO.builder();
+
+        categoryDTO.id( category.getId() );
+        categoryDTO.code( category.getCode() );
+
+        return categoryDTO.build();
     }
 
     private String articleCategoryCode(Article article) {

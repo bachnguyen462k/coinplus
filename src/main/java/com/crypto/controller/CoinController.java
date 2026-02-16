@@ -18,13 +18,17 @@ public class CoinController {
 
     @GetMapping("/{slug}")
     public String detail(@PathVariable String slug, Model model) {
-        CoinDTO coin = coinService.getCoinBySlug(slug);
+        try {
+            CoinDTO coin = coinService.getCoinBySlug(slug);
 
-        model.addAttribute("coin", coin);
-        model.addAttribute("metaTitle", coin.getName() + " (" + coin.getSymbol() + ") Price & Chart | CoinPlus");
-        model.addAttribute("metaDescription",
-                "Latest " + coin.getName() + " price, market cap, trading volume and analysis.");
+            model.addAttribute("coin", coin);
+            model.addAttribute("metaTitle", coin.getName() + " (" + coin.getSymbol() + ") Price & Chart | CoinPlus");
+            model.addAttribute("metaDescription",
+                    "Latest " + coin.getName() + " price, market cap, trading volume and analysis.");
 
-        return "coin/detail";
+            return "coin/detail";
+        } catch (RuntimeException e) {
+            return "redirect:/market?error=CoinNotFound";
+        }
     }
 }

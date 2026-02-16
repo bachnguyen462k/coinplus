@@ -1,59 +1,205 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" data-bs-theme="dark">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    th:lang="${lang} ?: 'en'" data-bs-theme="dark">
 
-<head th:replace="~{layout/base :: head}">
-    <title>News Detail</title>
+<head>
+    <div th:replace="~{layout/base :: head}"></div>
 </head>
 
 <body>
-    <!-- Header -->
     <div th:replace="~{fragments/header :: header}"></div>
 
-    <main class="container py-4">
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a th:href="@{/}" th:text="#{nav.home}">Home</a></li>
-                        <li class="breadcrumb-item"><a th:href="@{/news}" th:text="#{nav.news}">News</a></li>
-                        <li class="breadcrumb-item active" aria-current="page" th:text="${article.title}">Title</li>
-                    </ol>
-                </nav>
+    <main class="container py-5">
+        <!-- Breadcrumbs -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{${langPrefix} + #{path.home}}"
+                        class="text-secondary-p text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a th:href="@{${langPrefix} + #{path.news}}"
+                        class="text-secondary-p text-decoration-none">News</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page" th:text="${article.categoryCode}">
+                    Analysis</li>
+            </ol>
+        </nav>
 
-                <article class="bg-white p-5 rounded shadow-sm text-dark">
-                    <header class="mb-4">
-                        <h1 class="fw-bolder mb-1" th:text="${article.title}">Article Title</h1>
-                        <div class="text-muted fst-italic mb-2">
-                            <span th:text="#{news.published}">Published on</span>
-                            <span th:text="${#temporals.format(article.publishedAt, 'MMMM d, yyyy')}">January 1,
-                                2024</span>
+        <div class="row g-5">
+            <!-- Main Content Area -->
+            <article class="col-lg-8">
+                <h1 class="display-4 fw-black custom-title mb-4 lh-sm" th:text="${article.title}">
+                    Bitcoin Halving: What Investors Need to Know for 2024
+                </h1>
+
+                <!-- Author & Metadata -->
+                <div
+                    class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 p-4 bg-card rounded-4 border border-theme">
+                    <div class="d-flex align-items-center gap-3">
+                        <img th:src="${article.authorImageUrl}" class="rounded-circle border border-2 border-primary"
+                            style="width: 56px; height: 56px; object-fit: cover;" alt="Author">
+                        <div>
+                            <p class="mb-0 fw-bold text-white fs-5" th:text="${article.authorName}">Alex Rivers</p>
+                            <p class="mb-0 text-secondary-p small">
+                                Senior Market Analyst • 5 min read
+                            </p>
                         </div>
-                        <div th:if="${article.tags}" class="mb-2">
-                            <span th:each="tag : ${article.tags}"
-                                class="badge bg-secondary text-decoration-none link-light me-1"
-                                th:text="${tag}">Tag</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-secondary border-theme rounded-3 px-3 py-2 text-secondary-p"><i
+                                class="fa-solid fa-share-nodes"></i></button>
+                        <button class="btn btn-outline-secondary border-theme rounded-3 px-3 py-2 text-secondary-p"><i
+                                class="fa-regular fa-bookmark"></i></button>
+                    </div>
+                </div>
+
+                <!-- Featured Image -->
+                <div class="mb-5 rounded-4 overflow-hidden border border-theme">
+                    <img th:src="${article.thumbnailUrl}" class="img-fluid w-100"
+                        style="max-height: 450px; object-fit: cover;" alt="News Image">
+                </div>
+
+                <!-- Article Content -->
+                <div class="article-content fs-5" th:utext="${article.content}">
+                    <!-- Content will be injected here -->
+                </div>
+
+                <!-- Social Sharing -->
+                <div
+                    class="d-flex align-items-center gap-3 py-4 border-top border-bottom border-theme mt-5 text-uppercase small fw-bold text-secondary-p">
+                    <span>Share:</span>
+                    <a href="#" class="btn btn-sm btn-info text-white rounded-pill px-3"><i
+                            class="fa-brands fa-twitter me-2"></i>Twitter</a>
+                    <a href="#" class="btn btn-sm btn-primary text-white rounded-pill px-3"><i
+                            class="fa-brands fa-linkedin-in me-2"></i>LinkedIn</a>
+                </div>
+
+                <!-- Comments Section -->
+                <section class="mt-5">
+                    <h3 class="fw-bold mb-4">Discussion (24)</h3>
+                    <div class="bg-card p-4 rounded-4 border border-theme mb-4">
+                        <textarea class="form-control bg-background-dark border-theme text-white mb-3" rows="3"
+                            placeholder="Join the discussion..."></textarea>
+                        <div class="d-flex justify-content-end">
+                            <button class="btn btn-primary-custom text-white px-4 py-2 rounded-3 border-0 fw-bold">Post
+                                Comment</button>
                         </div>
-                    </header>
+                    </div>
 
-                    <figure class="mb-4" th:if="${article.thumbnailUrl}">
-                        <img class="img-fluid rounded" th:src="${article.thumbnailUrl}" alt="Thumbnail" />
-                    </figure>
+                    <!-- Mock Comment -->
+                    <div class="bg-card p-4 rounded-4 border border-theme mb-3">
+                        <div class="d-flex gap-3">
+                            <div class="bg-secondary rounded-circle" style="width: 40px; height: 40px;"></div>
+                            <div>
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <span class="fw-bold">CryptoWhale_99</span>
+                                    <span class="text-secondary small">2 hours ago</span>
+                                </div>
+                                <p class="text-secondary small mb-2">Great analysis on the ETF impact. People are
+                                    underestimating the institutional bid this time around.</p>
+                                <div class="d-flex gap-3 small text-secondary">
+                                    <a href="#" class="text-decoration-none text-secondary"><i
+                                            class="fa-regular fa-thumbs-up me-1"></i> 12</a>
+                                    <a href="#" class="text-decoration-none fw-bold">Reply</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </article>
 
-                    <section class="mb-5">
-                        <p class="fs-5 mb-4" th:utext="${article.content}">Content...</p>
-                    </section>
+            <!-- Sidebar -->
+            <aside class="col-lg-4">
+                <div class="sticky-sidebar">
+                    <!-- Related Assets Widget -->
+                    <div class="bg-card border border-theme rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold text-white mb-4 fs-6"><i
+                                class="fa-solid fa-chart-line text-primary me-2"></i>Related Assets</h5>
+                        <div class="list-group list-group-flush bg-transparent">
+                            <div th:each="coin : ${relatedAssets}"
+                                class="list-group-item bg-transparent border-theme px-0 py-3 border-0 border-bottom">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white fw-bold x-small"
+                                            style="width: 32px; height: 32px;"
+                                            th:text="${#strings.substring(coin.symbol,0,1)}">B</div>
+                                        <div>
+                                            <p class="mb-0 fw-bold text-white small lh-1" th:text="${coin.name}">Bitcoin
+                                            </p>
+                                            <p class="mb-0 text-secondary-p x-small text-uppercase fw-bold"
+                                                th:text="${coin.symbol}">BTC</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <p class="mb-0 fw-bold text-white small lh-1"
+                                            th:text="'$' + ${#numbers.formatDecimal(coin.priceUsd, 1, 2)}">$64,231</p>
+                                        <p class="mb-0 x-small fw-bold"
+                                            th:classappend="${coin.change24h != null and coin.change24h >= 0} ? 'text-success' : 'text-danger'"
+                                            th:text="${coin.change24h != null} ? ((coin.change24h >= 0 ? '+' : '') + #numbers.formatDecimal(coin.change24h, 1, 2) + '%') : '0.0%'">
+                                            +2.4%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a th:href="@{${langPrefix} + '/market'}"
+                            class="btn btn-outline-secondary border-theme w-100 mt-3 fw-bold small text-secondary-p py-2 rounded-3">View
+                            Market</a>
+                    </div>
+
+                    <!-- Trending Topics -->
+                    <div class="bg-card border border-theme rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold text-white mb-4 fs-6">Trending Tags</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span th:each="tag : ${trendingTags}"
+                                class="badge bg-background-dark border border-theme text-secondary-p py-2 px-3 fw-medium rounded-pill"
+                                th:text="'#'+${tag}">#ETFs</span>
+                        </div>
+                    </div>
+
+                    <!-- Market Alpha Ad -->
+                    <div class="bg-primary-custom p-4 rounded-4 position-relative overflow-hidden shadow-sm">
+                        <div class="position-relative z-1">
+                            <h5 class="fw-bold text-white mb-2 fs-6">Market Alpha</h5>
+                            <p class="text-white-50 small mb-4">Join 50,000+ investors getting institutional-grade
+                                analysis every morning.</p>
+                            <div class="mb-3">
+                                <input type="email"
+                                    class="form-control form-control-sm bg-dark border-0 text-white py-2"
+                                    placeholder="Email address">
+                            </div>
+                            <button
+                                class="btn btn-light text-primary fw-bold w-100 btn-sm py-2 rounded-3 border-0">Subscribe
+                                Now</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Related News Section -->
+        <section class="mt-5 pt-5 border-top border-theme">
+            <h3 class="fw-bold mb-4 text-white">Bài viết liên quan</h3>
+            <div class="row g-4">
+                <article th:each="news : ${relatedNews}" class="col-md-4">
+                    <div
+                        class="card h-100 bg-card border-theme rounded-4 overflow-hidden hover-border-primary transition-all position-relative">
+                        <div class="ratio ratio-16x9">
+                            <img th:src="${news.thumbnailUrl}" class="card-img-top object-cover" alt="Thumb">
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold text-white mb-3 line-clamp-2" th:text="${news.title}">News
+                                Title</h5>
+                            <div class="d-flex align-items-center justify-content-between mt-auto">
+                                <p class="card-text text-secondary-p x-small fw-bold mb-0 text-uppercase"
+                                    th:text="${#temporals.format(news.publishedAt, 'MMM dd, yyyy')}">Date</p>
+                                <i class="fa-solid fa-arrow-right-long text-secondary-p"></i>
+                            </div>
+                        </div>
+                        <a th:href="@{${langPrefix} + #{path.news} + '/' + ${news.slug}}" class="stretched-link"></a>
+                    </div>
                 </article>
             </div>
-        </div>
+        </section>
     </main>
 
-    <!-- Newsletter -->
-    <div th:replace="~{fragments/newsletter :: newsletter}"></div>
-
-    <!-- Footer -->
     <div th:replace="~{fragments/footer :: footer}"></div>
-
-    <!-- Scripts -->
     <div th:replace="~{layout/base :: scripts}"></div>
 </body>
 

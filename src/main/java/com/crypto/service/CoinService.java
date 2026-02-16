@@ -20,7 +20,14 @@ public class CoinService {
     private final CoinMapper coinMapper;
 
     @Transactional(readOnly = true)
-    @Cacheable(value = "topCoins", key = "#pageable.pageNumber")
+    @Cacheable(value = "topCoins", key = "#pageable.pageNumber + '-' + #pageable.sort.toString()")
+    public java.util.List<CoinDTO> getTopCoinsList(Pageable pageable) {
+        return coinRepository.findAll(pageable)
+                .map(coinMapper::toDto)
+                .getContent();
+    }
+
+    @Transactional(readOnly = true)
     public Page<CoinDTO> getTopCoins(Pageable pageable) {
         return coinRepository.findAll(pageable)
                 .map(coinMapper::toDto);

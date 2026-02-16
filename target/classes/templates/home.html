@@ -1,183 +1,202 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" data-bs-theme="dark">
+<html th:lang="${lang} ?: 'en'" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{layout/base :: head}">
-    <title>CryptoPulse | Professional Market Intelligence</title>
-</head>
+<head th:replace="~{fragments/head :: head}"></head>
 
-<body>
-    <!-- Header -->
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased flex flex-col min-h-screen">
+
+    <!-- Header Fragment -->
     <div th:replace="~{fragments/header :: header}"></div>
 
-    <main>
-        <!-- Breaking News Bar (Design specific) -->
-        <div class="border-bottom border-theme bg-card py-2 overflow-hidden">
-            <div class="container-fluid px-lg-5">
-                <div class="d-flex align-items-center gap-3">
-                    <span class="badge bg-primary-custom rounded-pill">BREAKING</span>
-                    <div class="d-flex align-items-center gap-5 text-nowrap"
-                        style="font-size: 0.825rem; font-weight: 500;">
-                        <span>Bitcoin hits new monthly high of $65k</span>
-                        <span class="text-secondary border-start border-theme ps-4">Ethereum ecosystem sees massive
-                            surge in TVL</span>
-                        <span class="text-secondary border-start border-theme ps-4">SEC continues review of spot ETF
-                            applications</span>
-                        <span class="text-secondary border-start border-theme ps-4">Global stock markets rally on
-                            cooling inflation data</span>
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 md:px-6 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Sidebar -->
+            <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+            <!-- Main Content: Center & Right -->
+            <div class="lg:col-span-10 grid grid-cols-1 lg:grid-cols-10 gap-8">
+                <!-- Center Feed -->
+                <div class="lg:col-span-7 flex flex-col gap-12">
+
+                    <!-- Hero Section -->
+                    <div class="group cursor-pointer" th:if="${heroArticle != null}">
+                        <a th:href="@{${langPrefix} + #{path.news} + '/' + ${heroArticle.slug}}" class="block">
+                            <div class="relative overflow-hidden rounded-xl aspect-[16/9] mb-6">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent z-10">
+                                </div>
+                                <img th:src="${heroArticle.thumbnailUrl}" alt="Hero Image"
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                <div class="absolute bottom-0 left-0 p-6 md:p-8 z-20 w-full">
+                                    <span th:if="${heroArticle.categoryCode != null}"
+                                        class="inline-block bg-primary text-white text-[10px] font-black px-3 py-1 rounded mb-4 uppercase tracking-[0.2em]"
+                                        th:text="${heroArticle.categoryCode}">Lead
+                                        Analysis</span>
+                                    <h1 class="text-2xl md:text-4xl font-black text-white leading-[1.1] mb-4 group-hover:underline decoration-primary"
+                                        th:text="${heroArticle.title}">Federal Reserve Interest Rate Decision Impact on
+                                        Crypto</h1>
+                                    <p class="text-slate-200 text-sm md:text-base max-w-2xl font-medium opacity-90"
+                                        th:text="${heroArticle.content}">Why Bitcoin is reacting differently than Gold
+                                        following the latest FOMC meeting and what it means for your portfolio
+                                        volatility in Q3.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Recent Market Reports Container -->
+                    <section>
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="text-xl font-black flex items-center gap-3 text-slate-900 dark:text-white">
+                                <span class="w-2 h-6 bg-primary block rounded-full"></span>
+                                Latest Market Reports
+                            </h2>
+                            <a th:href="@{${langPrefix} + #{path.news}}"
+                                class="text-primary font-bold text-xs flex items-center gap-1 hover:underline">
+                                See all news <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Article Cards -->
+                            <div th:each="article : ${latestNews}" th:if="${article.id != heroArticle?.id}"
+                                class="group bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                                <a th:href="@{${langPrefix} + #{path.news} + '/' + ${article.slug}}"
+                                    class="block h-full flex flex-col">
+                                    <div class="relative aspect-[3/2] overflow-hidden">
+                                        <div
+                                            class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors z-10">
+                                        </div>
+                                        <img th:src="${article.thumbnailUrl}"
+                                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                            alt="Thumbnail">
+                                        <span
+                                            class="absolute top-3 left-3 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider text-slate-900 dark:text-white"
+                                            th:text="${article.categoryCode}">MARKET</span>
+                                    </div>
+                                    <div class="p-5 flex-grow flex flex-col">
+                                        <div
+                                            class="flex items-center gap-2 mb-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                            <span
+                                                th:text="${#temporals.format(article.publishedAt, 'MMM dd, yyyy')}">JUN
+                                                12, 2024</span>
+                                            <span class="w-1 h-1 bg-slate-400 rounded-full"></span>
+                                            <span>4 MIN READ</span>
+                                        </div>
+                                        <h3 class="text-base font-bold leading-tight mb-3 group-hover:text-primary transition-colors line-clamp-2"
+                                            th:text="${article.title}">
+                                            Solana Breakpoint 2024: Key Announcements and Ecosystem Updates
+                                        </h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3 mb-4 flex-grow"
+                                            th:text="${article.content}">
+                                            Everything you need to know about the major protocol upgrades and
+                                            partnerships revealed at this year's conference in Singapore.
+                                        </p>
+                                        <div class="flex items-center gap-2 mt-auto">
+                                            <img th:src="${article.authorImageUrl}"
+                                                class="w-6 h-6 rounded-full object-cover">
+                                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400"
+                                                th:text="${article.authorName}">Alex Saunders</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="lg:col-span-3 flex flex-col gap-8">
+                    <!-- Market Pulse (Reuse logic if needed) -->
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h3 class="text-sm font-bold flex items-center gap-2 mb-4 text-slate-900 dark:text-white">
+                            <span class="material-symbols-outlined text-primary text-lg">bolt</span> Market Pulse
+                        </h3>
+                        <div class="space-y-3">
+                            <div th:each="coin : ${topGainers}"
+                                class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 last:border-0 last:pb-0">
+                                <div class="flex items-center gap-3">
+                                    <img th:src="${coin.image}" class="w-6 h-6 rounded-full">
+                                    <div>
+                                        <div class="text-xs font-bold uppercase" th:text="${coin.symbol}">SOL</div>
+                                        <div class="text-[10px] text-slate-500" th:text="${coin.name}">Solana</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xs font-bold"
+                                        th:text="${'$' + #numbers.formatDecimal(coin.priceUsd, 1, 2)}">$142.50</div>
+                                    <div class="text-[10px] font-bold"
+                                        th:classappend="${coin.change24h >= 0} ? 'text-success' : 'text-danger'">
+                                        <span
+                                            th:text="${(coin.change24h >= 0 ? '+' : '') + #numbers.formatDecimal(coin.change24h, 1, 2) + '%'}">+5.2%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick News (Breaking) -->
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h3 class="text-sm font-bold flex items-center gap-2 mb-4 text-slate-900 dark:text-white">
+                            <span class="material-symbols-outlined text-primary text-lg">flash_on</span> Quick News
+                        </h3>
+                        <div class="space-y-4">
+                            <div th:each="news : ${latestNews}"
+                                class="pb-3 border-b border-slate-100 dark:border-slate-800 last:border-0 last:pb-0">
+                                <span class="text-[10px] font-bold text-slate-400 block mb-1"
+                                    th:text="${#temporals.format(news.publishedAt, 'HH:mm')}">14:20</span>
+                                <a th:href="@{${langPrefix} + #{path.news} + '/' + ${news.slug}}"
+                                    class="text-xs font-bold hover:text-primary leading-snug block transition-colors"
+                                    th:text="${news.title}">
+                                    BlackRock's Bitcoin ETF sees record inflows for the 3rd consecutive day
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Academy CTA -->
+                    <div class="bg-primary rounded-xl p-5 text-white relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h4 class="text-sm font-bold mb-2 uppercase tracking-tighter">Master Analysis</h4>
+                            <button
+                                class="bg-white text-primary px-3 py-1.5 rounded font-black text-[10px] uppercase">Start
+                                Now</button>
+                        </div>
+                        <span
+                            class="material-symbols-outlined absolute -right-2 -bottom-2 text-white/10 text-6xl">school</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="container-fluid px-lg-5 py-4"> <!-- Wider container as per design -->
-            <div class="row g-4">
-
-                <!-- Main Content (8 cols) -->
-                <div class="col-lg-8">
-
-                    <!-- Hero Article -->
-                    <div class="hero-card mb-5 shadow-lg group cursor-pointer">
-                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJiBtLO8CcMK31s2Q4xwjZDyezkPYZD4VMjfaNhlt12b-1vF0ImQ7NAnXTV9q82pbFLlNo-YqEGw2VBSVP6a_pgU2FwG31EdnCXkUMdJo9s4O5MUaUzY1oE9dv0FxjwCGBp4bTUx-Z_rhSSos1aOpXXS4aX3Q5gK3ZkvNlLjj-A2LsZOLopwtGxpCRgLfLn_O1X4JMP9t-9f4QZCODt2q00A-IkjEImCdDnmVhmJ2FfAAQFe5VjzeYTubPO-NZJhCHbkF061mHYwg"
-                            class="w-100 h-100 object-fit-cover"
-                            style="filter: brightness(0.8); transition: transform 0.7s ease;" alt="Hero">
-
-                        <div class="hero-overlay d-flex flex-column justify-content-end">
-                            <span class="badge bg-primary-custom mb-3 align-self-start badge-custom">LEAD
-                                ANALYSIS</span>
-                            <h1 class="display-5 fw-bolder mb-3 text-white lh-sm">Federal Reserve Interest Rate Decision
-                                Impact on Crypto</h1>
-                            <p class="h5 fw-medium text-white-50 mb-4" style="max-width: 700px;">Why Bitcoin is reacting
-                                differently than Gold following the latest FOMC meeting and what it means for your
-                                portfolio volatility in Q3.</p>
-                            <div class="d-flex align-items-center text-white-50 small fw-bold">
-                                <i class="fa-regular fa-clock me-2"></i> 42 MINS AGO
-                                <span class="mx-3">•</span>
-                                <i class="fa-regular fa-user me-2"></i> BY JULIAN VOSS
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sidebar (4 cols) -->
-                <div class="col-lg-4">
-                    <!-- Market Pulse -->
-                    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
-                </div>
+        <!-- Newsletter Bar -->
+        <div
+            class="mt-16 bg-slate-200 dark:bg-slate-900 rounded-2xl p-8 border border-slate-300 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="max-w-lg text-center md:text-left">
+                <h2 class="text-2xl font-black mb-2 italic tracking-tight uppercase text-slate-900 dark:text-white">THE
+                    DAILY PULSE</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm">Join 250,000+ traders receiving our daily alpha.
+                </p>
             </div>
-
-            <!-- Latest Market Reports Section -->
-            <div class="mb-5 mt-4">
-                <div class="d-flex align-items-center justify-content-between mb-4">
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="rounded-pill bg-primary-custom" style="width: 6px; height: 32px;"></div>
-                        <h2 class="fw-bolder m-0 h3">Latest Market Reports</h2>
-                    </div>
-                    <a href="#" class="text-primary-custom fw-bold text-decoration-none small">See all news <i
-                            class="fas fa-arrow-right ms-1"></i></a>
-                </div>
-
-                <div class="row g-4">
-                    <!-- Report 1 -->
-                    <div class="col-md-6 col-lg-4" th:each="article : ${latestNews}">
-                        <div class="card-custom h-100 border-theme p-0">
-                            <div class="position-relative overflow-hidden">
-                                <img th:src="${article.thumbnailUrl} ?: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBSgIBW1IpoPF3ubOMwA1qYQLH15B40JdAjaRqra57Rml4yd3IK9uNQsF3yIb55a3QgMQr27EgshWY_ACDOfRlnEZrK9akiPQCGfm57Rm9IrcEhBACAkumZiEsE_JmqYQFVtS2gkIeaaG5OuJOrk_x5aq-rDWJm3wMuCuHPZL4hu6NmIyDrtm0Bm0qUVcjx0JlgSA14HOgyFROmAcjDV1L6XZ9mlzn4AqH33gQHc4gWKEWQPOKWp1zctoGU-yrQcR6mS3lB3UDb4ao'"
-                                    class="card-img-top w-100" alt="News">
-                                <span
-                                    class="position-absolute top-0 start-0 m-3 badge bg-black bg-opacity-75 backdrop-blur badge-custom"
-                                    th:text="${article.categoryCode} ?: 'REGULATION'">REGULATION</span>
-                            </div>
-                            <div class="card-body p-4 d-flex flex-column">
-                                <div class="d-flex align-items-center gap-2 small fw-bold text-secondary mb-3 text-uppercase"
-                                    style="font-size: 0.7rem; letter-spacing: 0.05em;">
-                                    <span>SEC Watch</span>
-                                    <span>•</span>
-                                    <span th:text="${#temporals.format(article.publishedAt, 'dd MMM, HH:mm')}">2 HRS
-                                        AGO</span>
-                                </div>
-                                <h5 class="card-title fw-bold mb-3 lh-sm">
-                                    <a th:href="@{'/news/' + ${article.slug}}"
-                                        class="text-reset hover-text-primary transition-colors"
-                                        th:text="${article.title}">New SEC Regulation Targets Cross-Chain Liquid Staking
-                                        Protocols</a>
-                                </h5>
-                                <p class="card-text text-secondary small mb-4 flex-grow-1"
-                                    th:text="${#strings.abbreviate(article.content, 120)}">The Commission's latest move
-                                    could redefine how decentralized finance platforms operate.</p>
-
-                                <div class="d-flex align-items-center justify-content-between mt-auto">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="rounded-circle bg-secondary bg-opacity-25"
-                                            style="width: 24px; height: 24px;"></div>
-                                        <span class="small fw-bold text-secondary">Sarah Jenkins</span>
-                                    </div>
-                                    <i class="fa-solid fa-arrow-right-long text-secondary"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Static Examples if data is low -->
-                    <div class="col-md-6 col-lg-4" th:if="${#lists.size(latestNews) < 3}">
-                        <div class="card-custom h-100 border-theme p-0">
-                            <div class="position-relative overflow-hidden">
-                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTU4HVazfRP0uBcA3EDLjV23_icVTOZuzRUZBP6eRQAmbXLgWnyDcULTqOvdmXTTAe75Lqyth_WJxtAeDQsz8nCeO7hSQ2I5f1FaVFMpxfEG5gqBoIfzSbMgyhgw4UAhihhQ1xkf-WMAfxwnmsiNv6LcsAWYB_IUyKSIu4DzFJt2FuC-Ny_3jq5JASxelYfvaC0I6UihDNozKMMB7RqT6TOVwJ7GrQB4gnG8fLAP4Z82gNDfMt4wL3W4pa3zsu0gOwdGhKpKo2qrE"
-                                    class="card-img-top w-100" alt="News">
-                                <span
-                                    class="position-absolute top-0 start-0 m-3 badge bg-black bg-opacity-75 backdrop-blur badge-custom">METALS</span>
-                            </div>
-                            <div class="card-body p-4 d-flex flex-column">
-                                <div class="d-flex align-items-center gap-2 small fw-bold text-secondary mb-3 text-uppercase"
-                                    style="font-size: 0.7rem;">
-                                    <span>Commodities</span> <span>•</span> <span>4 hrs ago</span>
-                                </div>
-                                <h5 class="card-title fw-bold mb-3 lh-sm"><a href="#" class="text-reset">Gold Reaches
-                                        Historical Highs as Inflation Fears Re-emerge</a></h5>
-                                <p class="card-text text-secondary small mb-4 flex-grow-1">Traditional safe havens are
-                                    seeing massive inflows from institutional investors.</p>
-                                <div class="d-flex align-items-center justify-content-between mt-auto">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="rounded-circle bg-secondary bg-opacity-25"
-                                            style="width: 24px; height: 24px;"></div>
-                                        <span class="small fw-bold text-secondary">Mark Thompson</span>
-                                    </div>
-                                    <i class="fa-solid fa-arrow-right-long text-secondary"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" th:if="${#lists.size(latestNews) < 3}">
-                        <div class="card-custom h-100 border-theme p-0">
-                            <div class="position-relative overflow-hidden">
-                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuClehC6sg8uKoHnpsDh7Yv9SIiH4WMnT8DBLriRL3h3x4sgnYboVIn_SsDDml4R1XGnBQXpz_AsBw2DxFoftrmwc1Op3XL0IpVWRJOBxLLl-691yORCkBNZgt8pRxuecuONI3kVU8gRKHdITQHlicQd8NceMhyPx12YLJB25XjC9WS_tv6wg4FAZ1F-5nA2Au9Rjk7LY8Xb1i7CKjo9qsRwY2qUsZHBRE4VrTBjPlx_aaGH1-eDSt2lB0zQzjIZmspX48NTk8XGOQg"
-                                    class="card-img-top w-100" alt="News">
-                                <span
-                                    class="position-absolute top-0 start-0 m-3 badge bg-black bg-opacity-75 backdrop-blur badge-custom">ETFS</span>
-                            </div>
-                            <div class="card-body p-4 d-flex flex-column">
-                                <div class="d-flex align-items-center gap-2 small fw-bold text-secondary mb-3 text-uppercase"
-                                    style="font-size: 0.7rem;">
-                                    <span>Institutional</span> <span>•</span> <span>Yesterday</span>
-                                </div>
-                                <h5 class="card-title fw-bold mb-3 lh-sm"><a href="#" class="text-reset">Spot Ethereum
-                                        ETF: Expectations for Next Week's SEC Deadline</a></h5>
-                                <p class="card-text text-secondary small mb-4 flex-grow-1">Analysts predict a 60% chance
-                                    of approval as major asset managers update filings.</p>
-                                <div class="d-flex align-items-center justify-content-between mt-auto">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="rounded-circle bg-secondary bg-opacity-25"
-                                            style="width: 24px; height: 24px;"></div>
-                                        <span class="small fw-bold text-secondary">Elena Rossi</span>
-                                    </div>
-                                    <i class="fa-solid fa-arrow-right-long text-secondary"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="flex flex-col sm:flex-row w-full max-w-md gap-3">
+                <input
+                    class="flex-1 bg-white dark:bg-slate-800 border-none rounded-xl px-5 py-3 text-sm focus:ring-2 focus:ring-primary text-slate-900 dark:text-white"
+                    placeholder="Enter your email" type="email" />
+                <button
+                    class="bg-primary hover:bg-primary/90 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-lg text-sm">JOIN
+                    FREE</button>
             </div>
         </div>
-        </div>
+    </main>
+
+    <!-- Footer Fragment -->
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+    <!-- Scripts Fragment -->
+    <div th:replace="~{fragments/scripts :: scripts}"></div>
 </body>
 
 </html>

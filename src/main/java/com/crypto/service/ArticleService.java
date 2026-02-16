@@ -21,6 +21,14 @@ public class ArticleService {
 
     @Transactional(readOnly = true)
     @Cacheable(value = "latestNews", key = "#pageable.pageNumber + '-' + T(org.springframework.context.i18n.LocaleContextHolder).getLocale().getLanguage()")
+    public java.util.List<ArticleDTO> getLatestNewsList(Pageable pageable) {
+        String lang = LocaleContextHolder.getLocale().getLanguage();
+        return articleRepository.findByStatusOrderByPublishedAtDesc(Article.Status.PUBLISHED, pageable)
+                .map(article -> articleMapper.toDto(article, lang))
+                .getContent();
+    }
+
+    @Transactional(readOnly = true)
     public Page<ArticleDTO> getLatestNews(Pageable pageable) {
         String lang = LocaleContextHolder.getLocale().getLanguage();
         return articleRepository.findByStatusOrderByPublishedAtDesc(Article.Status.PUBLISHED, pageable)

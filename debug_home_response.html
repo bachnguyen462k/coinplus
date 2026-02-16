@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base_tailwind}">
+
+<head>
+    <title>CryptoPulse | Home</title>
+</head>
+
+<body>
+    <main layout:fragment="content" class="max-w-7xl mx-auto px-4 md:px-6 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Sidebar -->
+            <aside class="hidden lg:flex lg:col-span-2 flex-col gap-8">
+    <!-- Categories Nav -->
+    <div class="space-y-4">
+        <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Categories</h4>
+        <nav class="flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-bold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">bolt</span> Latest
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-semibold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">currency_bitcoin</span> Bitcoin
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-semibold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">token</span> Altcoins
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-semibold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">show_chart</span> Stock Market
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-semibold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">gavel</span> Regulation
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-semibold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">memory</span> Technology
+            </a>
+        </nav>
+    </div>
+    <!-- Portfolio Widget -->
+    <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-800 shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Portfolio</span>
+            <span class="material-symbols-outlined text-sm text-primary">account_balance_wallet</span>
+        </div>
+        <div class="mb-4">
+            <div class="text-xs text-slate-400 mb-1">Total Balance</div>
+            <div class="text-xl font-black">$42,891.24</div>
+            <div class="text-[10px] text-success font-bold flex items-center mt-1">
+                <span class="material-symbols-outlined text-xs">arrow_drop_up</span>+2.4% (24h)
+            </div>
+        </div>
+        <!-- Mini Watchlist (Dynamic) -->
+        <div class="space-y-3 pt-4 border-t border-slate-800">
+            
+        </div>
+    </div>
+</aside>
+
+            <!-- Main Content: Center & Right -->
+            <div class="lg:col-span-10 grid grid-cols-1 lg:grid-cols-10 gap-8">
+                <!-- Center Feed -->
+                <div class="lg:col-span-7 flex flex-col gap-12">
+
+                    <!-- Hero Section -->
+                    <div class="group cursor-pointer">
+                        <a href="/vi/bai-viet/federal-reserve-interest-rate-decision-impact-on-crypto" class="block">
+                            <div class="relative overflow-hidden rounded-xl aspect-[16/9] mb-6">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent z-10">
+                                </div>
+                                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJiBtLO8CcMK31s2Q4xwjZDyezkPYZD4VMjfaNhlt12b-1vF0ImQ7NAnXTV9q82pbFLlNo-YqEGw2VBSVP6a_pgU2FwG31EdnCXkUMdJo9s4O5MUaUzY1oE9dv0FxjwCGBp4bTUx-Z_rhSSos1aOpXXS4aX3Q5gK3ZkvNlLjj-A2LsZOLopwtGxpCRgLfLn_O1X4JMP9t-9f4QZCODt2q00A-IkjEImCdDnmVhmJ2FfAAQFe5VjzeYTubPO-NZJhCHbkF061mHYwg" alt="Hero Image"
+                                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                <div class="absolute bottom-0 left-0 p-6 md:p-8 z-20 w-full">
+                                    <span
+                                        class="inline-block bg-primary text-white text-[10px] font-black px-3 py-1 rounded mb-4 uppercase tracking-[0.2em]">Lead
+                                        Analysis</span>
+                                    <h1 class="text-2xl md:text-4xl font-black text-white leading-[1.1] mb-4 group-hover:underline decoration-primary">Federal Reserve Interest Rate Decision Impact on Crypto</h1>
+                                    <p class="text-slate-200 text-sm md:text-base max-w-2xl font-medium opacity-90">Why Bitcoin is reacting differently than Gold following the latest FOMC meeting and what it means for your portfolio volatility in Q3.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Recent Market Reports Container -->
+                    <section>
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="text-xl font-black flex items-center gap-3 text-slate-900 dark:text-white">
+                                <span class="w-2 h-6 bg-primary block rounded-full"></span>
+                                Latest Market Reports
+                            </h2>
+                            <a href="/vi/bai-viet"
+                                class="text-primary font-bold text-xs flex items-center gap-1 hover:underline">
+                                See all news <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Article Cards -->
+                            
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="lg:col-span-3 flex flex-col gap-8">
+                    <!-- Market Pulse (Simplified for now, reused logic if needed or static) -->
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h3 class="text-sm font-bold flex items-center gap-2 mb-4 text-slate-900 dark:text-white">
+                            <span class="material-symbols-outlined text-primary text-lg">bolt</span> Market Pulse
+                        </h3>
+                        <div class="space-y-3">
+                            
+                        </div>
+                    </div>
+
+                    <!-- Quick News (Breaking) -->
+                    <div
+                        class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h3 class="text-sm font-bold flex items-center gap-2 mb-4 text-slate-900 dark:text-white">
+                            <span class="material-symbols-outlined text-primary text-lg">flash_on</span> Quick News
+                        </h3>
+                        <div class="space-y-4">
+                            
+                        </div>
+                    </div>
+
+                    <!-- Academy CTA -->
+                    <div class="bg-primary rounded-xl p-5 text-white relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h4 class="text-sm font-bold mb-2 uppercase tracking-tighter">Master Analysis</h4>
+                            <button
+                                class="bg-white text-primary px-3 py-1.5 rounded font-black text-[10px] uppercase">Start
+                                Now</button>
+                        </div>
+                        <span
+                            class="material-symbols-outlined absolute -right-2 -bottom-2 text-white/10 text-6xl">school</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter Bar -->
+        <div
+            class="mt-16 bg-slate-200 dark:bg-slate-900 rounded-2xl p-8 border border-slate-300 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="max-w-lg text-center md:text-left">
+                <h2 class="text-2xl font-black mb-2 italic tracking-tight uppercase text-slate-900 dark:text-white">THE
+                    DAILY PULSE</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm">Join 250,000+ traders receiving our daily alpha.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row w-full max-w-md gap-3">
+                <input
+                    class="flex-1 bg-white dark:bg-slate-800 border-none rounded-xl px-5 py-3 text-sm focus:ring-2 focus:ring-primary text-slate-900 dark:text-white"
+                    placeholder="Enter your email" type="email" />
+                <button
+                    class="bg-primary hover:bg-primary/90 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-lg text-sm">JOIN
+                    FREE</button>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

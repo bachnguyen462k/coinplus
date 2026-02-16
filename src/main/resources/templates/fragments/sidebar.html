@@ -1,129 +1,59 @@
-<aside th:fragment="sidebar" class="d-flex flex-column gap-4">
-    <!-- Market Pulse -->
-    <div class="card-custom p-4 border-theme shadow-sm">
-        <div class="d-flex align-items-center justify-content-between mb-4">
-            <h3 class="h5 fw-bold d-flex align-items-center gap-2 m-0 text-primary-custom">
-                <i class="fa-solid fa-bolt"></i> Market Pulse
-            </h3>
-            <div class="btn-group bg-body rounded p-1" role="group">
-                <button type="button" class="btn btn-sm btn-light fw-bold shadow-sm rounded py-1 px-3"
-                    style="font-size: 10px;">GAINERS</button>
-                <button type="button" class="btn btn-sm text-secondary fw-bold py-1 px-3"
-                    style="font-size: 10px;">LOSERS</button>
-            </div>
-        </div>
-
-        <div class="d-flex flex-column gap-3">
-            <div th:each="coin : ${topGainers}"
-                class="d-flex align-items-center justify-content-between p-2 rounded hover-bg-card cursor-pointer">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-3 d-flex align-items-center justify-content-center text-success-custom bg-success-custom bg-opacity-10"
-                        style="width: 40px; height: 40px;">
-                        <i class="fa-solid fa-arrow-trend-up"></i>
-                    </div>
-                    <div>
-                        <div class="fw-bold text-sm" th:text="${coin.symbol}">PEPE</div>
-                        <div class="text-secondary fw-bold" style="font-size: 10px;" th:text="${coin.name}">MEMECOIN
-                        </div>
-                    </div>
-                </div>
-                <div class="text-end">
-                    <div class="fw-bold text-success-custom text-sm"
-                        th:text="${'+' + #numbers.formatDecimal(coin.change24h, 1, 1) + '%'}">+18.4%</div>
-                    <div class="text-secondary fw-bold" style="font-size: 10px;"
-                        th:text="'$' + ${#numbers.formatDecimal(coin.priceUsd, 1, 4)}">$0.000014</div>
-                </div>
-            </div>
-            <!-- Fallback Static Items if empty -->
-            <div th:if="${#lists.isEmpty(topGainers)}"
-                class="d-flex align-items-center justify-content-between p-2 rounded hover-bg-card cursor-pointer">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-3 d-flex align-items-center justify-content-center text-success-custom bg-success-custom bg-opacity-10"
-                        style="width: 40px; height: 40px;">
-                        <i class="fa-solid fa-arrow-trend-up"></i>
-                    </div>
-                    <div>
-                        <div class="fw-bold text-sm">PEPE</div>
-                        <div class="text-secondary fw-bold" style="font-size: 10px;">MEMECOIN</div>
-                    </div>
-                </div>
-                <div class="text-end">
-                    <div class="fw-bold text-success-custom text-sm">+18.4%</div>
-                    <div class="text-secondary fw-bold" style="font-size: 10px;">$0.000014</div>
-                </div>
-            </div>
-            <div th:if="${#lists.isEmpty(topGainers)}"
-                class="d-flex align-items-center justify-content-between p-2 rounded hover-bg-card cursor-pointer">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-3 d-flex align-items-center justify-content-center text-success-custom bg-success-custom bg-opacity-10"
-                        style="width: 40px; height: 40px;">
-                        <i class="fa-solid fa-arrow-trend-up"></i>
-                    </div>
-                    <div>
-                        <div class="fw-bold text-sm">RENDER</div>
-                        <div class="text-secondary fw-bold" style="font-size: 10px;">AI TECH</div>
-                    </div>
-                </div>
-                <div class="text-end">
-                    <div class="fw-bold text-success-custom text-sm">+12.1%</div>
-                    <div class="text-secondary fw-bold" style="font-size: 10px;">$10.42</div>
-                </div>
-            </div>
-        </div>
-
-        <button class="btn btn-primary-custom bg-opacity-10 text-primary-custom w-100 fw-bold mt-4 py-2"
-            style="font-size: 12px;">VIEW FULL MARKET MAP</button>
+<aside th:fragment="sidebar" class="flex lg:flex lg:col-span-2 flex-col gap-8">
+    <!-- Categories Nav -->
+    <div class="space-y-4">
+        <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500" th:text="#{sidebar.categories}">
+            Categories</h4>
+        <nav class="flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-bold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">bolt</span> <span
+                    th:text="#{sidebar.latest}">Latest</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-semibold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">currency_bitcoin</span> Bitcoin
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-semibold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">token</span> Altcoins
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-semibold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">show_chart</span> Stock Market
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-semibold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">gavel</span> Regulation
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-semibold text-sm"
+                href="#">
+                <span class="material-symbols-outlined text-sm">memory</span> Technology
+            </a>
+        </nav>
     </div>
-
-    <!-- Quick News -->
-    <div class="card-custom p-4 border-theme shadow-sm">
-        <div class="d-flex align-items-center justify-content-between mb-4">
-            <h3 class="h5 fw-bold d-flex align-items-center gap-2 m-0 text-primary-custom">
-                <i class="fa-solid fa-bolt-lightning"></i> Quick News
-            </h3>
-            <span class="position-relative d-flex h-2 w-2">
-                <span
-                    class="position-absolute d-inline-flex h-100 w-100 rounded-circle bg-danger opacity-75 animate-ping"></span>
-                <span class="position-relative d-inline-flex rounded-circle height-8 width-8 bg-danger"
-                    style="width:8px; height:8px;"></span>
-            </span>
+    <!-- Portfolio Widget -->
+    <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-800 shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Portfolio</span>
+            <span class="material-symbols-outlined text-sm text-primary">account_balance_wallet</span>
         </div>
-
-        <div class="d-flex flex-column gap-4">
-            <div th:each="news : ${quickNews}" class="group cursor-pointer">
-                <div class="text-primary-custom fw-black text-uppercase mb-1"
-                    style="font-size: 10px; letter-spacing: 0.1em;">2 MINS AGO</div>
-                <p class="fw-semibold small lh-sm mb-0 hover-text-primary transition-colors" th:text="${news.title}">
-                    MicroStrategy acquires additional 11,931 BTC for approximately $786M</p>
-            </div>
-            <!-- Fallback -->
-            <div th:if="${#lists.isEmpty(quickNews)}" class="group cursor-pointer">
-                <div class="text-primary-custom fw-bold text-uppercase mb-1"
-                    style="font-size: 10px; letter-spacing: 0.1em;">2 MINS AGO</div>
-                <p class="fw-semibold small lh-sm mb-0">MicroStrategy acquires additional 11,931 BTC for approximately
-                    $786M</p>
-            </div>
-            <div th:if="${#lists.isEmpty(quickNews)}" class="group cursor-pointer">
-                <div class="text-secondary fw-bold text-uppercase mb-1" style="font-size: 10px; letter-spacing: 0.1em;">
-                    15 MINS AGO</div>
-                <p class="fw-semibold small lh-sm mb-0">Hong Kong Bitcoin ETFs see first major inflow in three weeks</p>
+        <div class="mb-4">
+            <div class="text-xs text-slate-400 mb-1">Total Balance</div>
+            <div class="text-xl font-black">$42,891.24</div>
+            <div class="text-[10px] text-success font-bold flex items-center mt-1">
+                <span class="material-symbols-outlined text-xs">arrow_drop_up</span>+2.4% (24h)
             </div>
         </div>
-
-        <a href="#" class="d-block text-center mt-4 fw-black text-secondary hover-text-primary text-uppercase"
-            style="font-size: 10px; letter-spacing: 0.2em;">View All Breaking News</a>
-    </div>
-
-    <!-- Academy Promo Base -->
-    <div class="card-custom border-0 p-4 text-white position-relative overflow-hidden bg-primary-custom">
-        <div class="position-relative z-1">
-            <h4 class="fw-bold mb-2">Master Technical Analysis</h4>
-            <p class="small text-white-50 mb-3">Enroll in our free certification course and start trading like a pro.
-            </p>
-            <button class="btn btn-light text-primary-custom fw-bold btn-sm text-uppercase"
-                style="font-size: 10px; letter-spacing: 0.05em;">Start Learning</button>
+        <!-- Mini Watchlist (Dynamic) -->
+        <div class="space-y-3 pt-4 border-t border-slate-800">
+            <div th:each="coin, iterStat : ${topCoins}"
+                th:if="${iterStat != null and coin != null and iterStat.index < 3}"
+                class="flex justify-between items-center">
+                <span class="text-[10px] font-bold" th:text="${coin.symbol}">BTC</span>
+                <span class="text-[10px]"
+                    th:classappend="${coin.change24h != null and coin.change24h >= 0} ? 'text-success' : 'text-danger'"
+                    th:text="${coin.change24h != null} ? ((coin.change24h >= 0 ? '+' : '') + ${#numbers.formatDecimal(coin.change24h, 1, 1)} + '%') : '0.0%'">+1.2%</span>
+            </div>
         </div>
-        <i class="fa-solid fa-graduation-cap position-absolute opacity-10"
-            style="font-size: 8rem; bottom: -20px; right: -20px;"></i>
     </div>
 </aside>

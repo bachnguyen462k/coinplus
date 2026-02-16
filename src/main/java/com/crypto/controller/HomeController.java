@@ -23,23 +23,42 @@ public class HomeController {
     @GetMapping("/")
     public String home(Model model) {
         // Ticker & Top Gainers (Market Pulse)
-        // In real app, we would have specific queries for gainers/losers
-        List<CoinDTO> topCoins = coinService
-                .getTopCoins(PageRequest.of(0, 10, Sort.by("currentPrice.marketCap").descending())).getContent();
+        List<CoinDTO> topCoins;
+        try {
+            topCoins = coinService
+                    .getTopCoinsList(PageRequest.of(0, 10, Sort.by("currentPrice.priceUsd").descending()));
+        } catch (Exception e) {
+            System.err.println("Error fetching top coins: " + e.getMessage());
+            topCoins = java.util.Collections.emptyList();
+        }
 
         model.addAttribute("topCoins", topCoins);
         model.addAttribute("tickerData", topCoins); // Reuse for ticker
 
-        // Mock Top Gainers (just taking the first 5 from top coins for demo, ideally
-        // sorted by change24h)
-        model.addAttribute("topGainers", topCoins.subList(0, Math.min(topCoins.size(), 5)));
+        // Mock Top Gainers
+        if (!topCoins.isEmpty()) {
+            model.addAttribute("topGainers", topCoins.subList(0, Math.min(topCoins.size(), 5)));
+        } else {
+            model.addAttribute("topGainers", java.util.Collections.emptyList());
+        }
 
         // Latest News (Grid Report)
-        List<ArticleDTO> latestNews = articleService.getLatestNews(PageRequest.of(0, 6)).getContent();
-        model.addAttribute("latestNews", latestNews);
+        List<ArticleDTO> latestNewsList = java.util.Collections.emptyList();
+        try {
+            latestNewsList = articleService.getLatestNewsList(PageRequest.of(0, 6));
+        } catch (Exception e) {
+            System.err.println("Error fetching news: " + e.getMessage());
+        }
+        model.addAttribute("latestNews", latestNewsList);
+
+        // Hero Article
+        ArticleDTO heroArticle = latestNewsList.isEmpty() ? null : latestNewsList.get(0);
+        model.addAttribute("heroArticle", heroArticle);
 
         // Quick News (Sidebar)
-        model.addAttribute("quickNews", latestNews.subList(0, Math.min(latestNews.size(), 3)));
+        model.addAttribute("quickNews",
+                latestNewsList.size() > 1 ? latestNewsList.subList(1, Math.min(latestNewsList.size(), 4))
+                        : java.util.Collections.emptyList());
 
         return "home";
     }
