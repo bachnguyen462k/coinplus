@@ -2,9 +2,11 @@ function toggleTheme() {
     const html = document.documentElement;
     if (html.classList.contains('dark')) {
         html.classList.remove('dark');
+        html.setAttribute('data-bs-theme', 'light');
         localStorage.setItem('theme', 'light');
     } else {
         html.classList.add('dark');
+        html.setAttribute('data-bs-theme', 'dark');
         localStorage.setItem('theme', 'dark');
     }
 }

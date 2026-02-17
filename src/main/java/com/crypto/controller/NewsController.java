@@ -23,6 +23,7 @@ public class NewsController {
 
     @GetMapping("")
     public String list(Model model) {
+        System.out.println("DEBUG: NewsController.list() called");
         // News List
         List<ArticleDTO> newsList = articleService.getLatestNewsList(PageRequest.of(0, 10));
         if (newsList.isEmpty()) {

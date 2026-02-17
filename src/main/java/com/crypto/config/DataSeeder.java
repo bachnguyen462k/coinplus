@@ -114,7 +114,7 @@ public class DataSeeder implements CommandLineRunner {
                 // --- TOP STORIES (Market) ---
                 createArticle(
                                 "ethereum-dencun-upgrade-final-testnet",
-                                "https://images.unsplash.com/photo-1622630998477-20aa696fab05?q=80&w=600&auto=format&fit=crop",
+                                "https://images.unsplash.com/photo-1639710339857-e147564d2841?q=80&w=600&auto=format&fit=crop",
                                 tech,
                                 "Ethereum Dencun Upgrade Hits Final Testnet",
                                 "The highly anticipated upgrade promising lower Layer 2 fees has successfully deployed on Holesky, paving the way for mainnet launch.",
@@ -123,7 +123,7 @@ public class DataSeeder implements CommandLineRunner {
 
                 createArticle(
                                 "solana-outpaces-bnb-market-cap",
-                                "https://images.unsplash.com/photo-1642104704074-907c0698b98d?q=80&w=600&auto=format&fit=crop",
+                                "https://images.unsplash.com/photo-1639405823861-90d0b9d35c1d?q=80&w=600&auto=format&fit=crop",
                                 market,
                                 "Solana Flips BNB to Become 4th Largest Crypto",
                                 "SOL's relentless rally continues as on-chain activity hits record highs, surpassing Binance Coin in total market capitalization.",
@@ -160,7 +160,7 @@ public class DataSeeder implements CommandLineRunner {
 
                 createArticle(
                                 "cardano-plutus-v3-upgrade",
-                                "https://images.unsplash.com/photo-1666649526771-3375837651c6?q=80&w=600&auto=format&fit=crop",
+                                "https://images.unsplash.com/photo-1605792657660-596af9037e29?q=80&w=600&auto=format&fit=crop",
                                 tech,
                                 "Cardano Prepares for Plutus V3 Governance Upgrade",
                                 "The upcoming hard fork will introduce governance mechanisms allowing ADA holders to vote on protocol parameters directly.",
@@ -170,7 +170,7 @@ public class DataSeeder implements CommandLineRunner {
                 // --- EVENTS & MORE ---
                 createArticle(
                                 "token-2049-dubai-recap",
-                                "https://images.unsplash.com/photo-1512453979798-5ea904ac66de?q=80&w=600&auto=format&fit=crop",
+                                "https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=600&auto=format&fit=crop",
                                 event,
                                 "TOKEN2049 Dubai: Key Takeaways and Trends",
                                 "From RWA tokenization to DePIN, here are the major narratives that dominated the conversations at this year's premier crypto event.",
@@ -189,6 +189,17 @@ public class DataSeeder implements CommandLineRunner {
                 createArticle(
                                 "usdt-market-cap-record-high",
                                 "https://images.unsplash.com/photo-1620325867502-221cfb5fb5f4?q=80&w=600&auto=format&fit=crop",
+                                market,
+                                "Tether (USDT) Market Cap Hits All-Time High",
+                                "The leading stablecoin's dominance grows as liquidity flees other competitors, raising questions about centralization risks.",
+                                "Vốn hóa Thị trường Tether (USDT) Đạt Mức Cao Nhất Mọi Thời Đại",
+                                "Sự thống trị của stablecoin hàng đầu tăng lên khi thanh khoản chạy trốn khỏi các đối thủ cạnh tranh khác, đặt ra câu hỏi về rủi ro tập trung.");
+                // Note: Keeping the tether one for now as I couldn't find a better direct
+                // replacement quickly, but I'll check if it works now. Actually, let's change
+                // it.
+                createArticle(
+                                "usdt-market-cap-record-high-alt",
+                                "https://images.unsplash.com/photo-1512428559083-a400aee54b03?q=80&w=600&auto=format&fit=crop",
                                 market,
                                 "Tether (USDT) Market Cap Hits All-Time High",
                                 "The leading stablecoin's dominance grows as liquidity flees other competitors, raising questions about centralization risks.",

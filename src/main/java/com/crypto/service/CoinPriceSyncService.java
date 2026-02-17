@@ -35,7 +35,7 @@ public class CoinPriceSyncService {
 
     private final RestClient restClient = RestClient.create();
 
-    @Scheduled(fixedRateString = "${app.sync.interval}")
+    @Scheduled(fixedRateString = "${app.sync.interval}", initialDelay = 10000)
     @Transactional
     @CacheEvict(value = { "topCoins", "coinDetail" }, allEntries = true)
     public void syncCoinPrices() {

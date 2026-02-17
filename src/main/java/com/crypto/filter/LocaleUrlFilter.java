@@ -65,7 +65,7 @@ public class LocaleUrlFilter extends OncePerRequestFilter {
             List<String> reservedPaths = Arrays.asList(
                     "/login", "/dang-nhap",
                     "/register", "/dang-ky",
-                    "/market", "/thi-truong",
+                    "/market", "/thi-truong", "/news",
                     "/dashboard", "/static", "/assets", "/favicon.ico");
 
             if (lang.equals("vi")) {

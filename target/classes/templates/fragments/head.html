@@ -91,33 +91,13 @@
     </script>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script>
-        // Check local storage or system preference
-        function applyTheme(isDark) {
-            const html = document.documentElement;
-            if (isDark) {
-                html.classList.add('dark');
-                html.classList.remove('light');
-                html.setAttribute('data-bs-theme', 'dark');
-                localStorage.theme = 'dark';
-            } else {
-                html.classList.remove('dark');
-                html.classList.add('light');
-                html.setAttribute('data-bs-theme', 'light');
-                localStorage.theme = 'light';
-            }
-        }
-
         // Initialize immediately to prevent FOUC
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            applyTheme(true);
+            document.documentElement.classList.add('dark');
+            document.documentElement.setAttribute('data-bs-theme', 'dark');
         } else {
-            applyTheme(false);
-        }
-
-        function toggleTheme() {
-            const html = document.documentElement;
-            const isDark = html.classList.contains('dark');
-            applyTheme(!isDark);
+            document.documentElement.classList.remove('dark');
+            document.documentElement.setAttribute('data-bs-theme', 'light');
         }
     </script>
 </head>

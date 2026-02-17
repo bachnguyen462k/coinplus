@@ -928,11 +928,15 @@ html:not(.dark) .text-light-50 {
 }
 
 .dark .dark\:bg-slate-900 {
-    background-color: rgb(15 23 42);
+    background-color: rgb(15 23 42) !important;
+}
+
+.bg-slate-50 {
+    background-color: rgb(248 250 252);
 }
 
 .dark .dark\:border-slate-800 {
-    border-color: rgb(30 41 59);
+    border-color: rgb(30 41 59) !important;
 }
 
 
@@ -961,4 +965,74 @@ html:not(.dark) .text-light-50 {
     .lg\:grid-cols-10 {
         grid-template-columns: repeat(10, minmax(0, 1fr)) !important;
     }
+}
+
+/* Custom Component Overrides for Dark Mode Reliability */
+.card-portfolio {
+    background-color: #ffffff;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.dark .card-portfolio {
+    background-color: rgb(15 23 42) !important;
+    border-color: rgb(30 41 59) !important;
+    color: #ffffff !important;
+}
+
+.nav-item-active {
+    background-color: rgba(15, 59, 189, 0.1);
+    color: var(--primary);
+}
+
+.dark .nav-item-active {
+    background-color: rgba(15, 59, 189, 0.2);
+    color: #ffffff !important;
+}
+
+/* Additional Dark Mode Utilities for News Page */
+.dark .dark\:bg-slate-800 {
+    background-color: rgb(30 41 59) !important;
+}
+
+.dark .dark\:bg-slate-800\/50 {
+    background-color: rgba(30, 41, 59, 0.5) !important;
+}
+
+.dark .dark\:text-slate-100 {
+    color: rgb(241 245 249) !important;
+}
+
+.dark .dark\:text-slate-300 {
+    color: rgb(203 213 225) !important;
+}
+
+.dark .dark\:text-slate-800 {
+    color: rgb(30 41 59) !important;
+}
+
+.dark .dark\:border-slate-700 {
+    border-color: rgb(51 65 85) !important;
+}
+
+.dark .dark\:bg-slate-900 {
+    background-color: rgb(15 23 42) !important;
+}
+
+/* Aggressive Header Dark Mode Overrides */
+html.dark header nav a {
+    color: rgb(241 245 249) !important;
+}
+
+html.dark header nav a:hover {
+    color: var(--primary) !important;
+}
+
+html.dark header input {
+    background-color: rgb(30 41 59) !important;
+    color: #ffffff !important;
+}
+
+html.dark header input::placeholder {
+    color: rgb(148 163 184) !important;
 }

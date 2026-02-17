@@ -59,20 +59,20 @@
                                         </div>
                                     </td>
                                     <td class="text-end fw-bold"
-                                        th:text="${'$' + #numbers.formatDecimal(coin.currentPrice?.price ?: 0, 1, 'COMMA', 2, 'POINT')}">
+                                        th:text="${'$' + #numbers.formatDecimal(coin.priceUsd ?: 0, 1, 'COMMA', 2, 'POINT')}">
                                         $64,210.45</td>
                                     <td class="text-end"
-                                        th:classappend="${(coin.currentPrice?.change24h ?: 0) >= 0 ? 'text-success-custom' : 'text-danger-custom'}">
+                                        th:classappend="${(coin.change24h ?: 0) >= 0 ? 'text-success-custom' : 'text-danger-custom'}">
                                         <i class="fas"
-                                            th:classappend="${(coin.currentPrice?.change24h ?: 0) >= 0 ? 'fa-caret-up' : 'fa-caret-down'}"></i>
+                                            th:classappend="${(coin.change24h ?: 0) >= 0 ? 'fa-caret-up' : 'fa-caret-down'}"></i>
                                         <span
-                                            th:text="${#numbers.formatDecimal(T(java.lang.Math).abs(coin.currentPrice?.change24h ?: 0), 1, 2) + '%'}">1.24%</span>
+                                            th:text="${#numbers.formatDecimal(T(java.lang.Math).abs(coin.change24h ?: 0), 1, 2) + '%'}">1.24%</span>
                                     </td>
                                     <td class="text-end d-none d-lg-table-cell text-secondary"
-                                        th:text="${'$' + #numbers.formatInteger(coin.currentPrice?.marketCap ?: 0, 1, 'COMMA')}">
+                                        th:text="${'$' + #numbers.formatInteger(coin.marketCap ?: 0, 1, 'COMMA')}">
                                         $1.2T</td>
                                     <td class="text-end d-none d-md-table-cell text-secondary"
-                                        th:text="${'$' + #numbers.formatInteger(coin.currentPrice?.totalVolume ?: 0, 1, 'COMMA')}">
+                                        th:text="${'$' + #numbers.formatInteger(coin.volume24h ?: 0, 1, 'COMMA')}">
                                         $34.5B</td>
                                 </tr>
                             </tbody>

@@ -4,8 +4,7 @@
         <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500" th:text="#{sidebar.categories}">
             Categories</h4>
         <nav class="flex flex-col gap-1">
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-bold text-sm"
-                href="#">
+            <a class="nav-item-active flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-sm" href="#">
                 <span class="material-symbols-outlined text-sm">bolt</span> <span
                     th:text="#{sidebar.latest}">Latest</span>
             </a>
@@ -32,8 +31,7 @@
         </nav>
     </div>
     <!-- Portfolio Widget -->
-    <div
-        class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-xl">
+    <div class="card-portfolio rounded-xl p-4 shadow-xl">
         <div class="flex items-center justify-between mb-4">
             <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Portfolio</span>
             <span class="material-symbols-outlined text-sm text-primary">account_balance_wallet</span>

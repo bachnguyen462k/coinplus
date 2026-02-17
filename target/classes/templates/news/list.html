@@ -12,58 +12,124 @@
     <!-- Main Content -->
     <main class="flex-grow max-w-7xl mx-auto px-4 md:px-6 py-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- Left Sidebar -->
-            <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+            <!-- Left Sidebar Navigation -->
+            <div class="hidden lg:block lg:col-span-2 space-y-8">
+                <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+            </div>
 
-            <!-- Main Content -->
-            <div class="lg:col-span-10">
-                <div class="mb-8">
-                    <h1 class="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
-                        <span class="w-2 h-8 bg-primary block rounded-full"></span>
-                        Latest News & Analysis
-                    </h1>
+            <!-- Main Content Section (Center) -->
+            <section class="lg:col-span-7 space-y-8">
+                <!-- Featured News Card -->
+                <article class="group relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-900 shadow-xl"
+                    th:if="${newsList.size() > 0}">
+                    <div class="aspect-[21/9] w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                        th:style="'background-image: url(' + ${newsList[0].thumbnailUrl} + ');'">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent">
+                    </div>
+                    <div class="absolute bottom-0 left-0 p-6 lg:p-8 w-full">
+                        <span
+                            class="inline-block px-3 py-1 bg-primary text-white text-[10px] font-bold tracking-widest uppercase rounded mb-3"
+                            th:text="${newsList[0].categoryCode} ?: 'Featured'">Regulation</span>
+                        <a th:href="@{${langPrefix} + #{path.news} + '/' + ${newsList[0].slug}}">
+                            <h2 class="text-2xl lg:text-4xl font-bold text-white mb-4 group-hover:text-primary transition-colors cursor-pointer"
+                                th:text="${newsList[0].title}">
+                                SEC Approves New Bitcoin ETF Framework
+                            </h2>
+                        </a>
+                        <div class="flex items-center gap-4 text-slate-300 text-sm">
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">person</span>
+                                <span th:text="${newsList[0].authorName} ?: 'CryptoPulse Team'">Julian Thorne</span>
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">history</span>
+                                <span th:text="${#temporals.format(newsList[0].publishedAt, 'MMM dd, yyyy')}">2 hours
+                                    ago</span>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Filter & Sort Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-b border-primary/10">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-bold uppercase text-slate-500 mr-2">Timeframe:</span>
+                        <div class="flex bg-slate-200 dark:bg-slate-800 p-1 rounded-lg">
+                            <button class="px-3 py-1 text-xs font-semibold rounded-md bg-primary text-white">Last
+                                24h</button>
+                            <button
+                                class="px-3 py-1 text-xs font-semibold rounded-md text-slate-500 hover:text-primary transition-colors">This
+                                Week</button>
+                            <button
+                                class="px-3 py-1 text-xs font-semibold rounded-md text-slate-500 hover:text-primary transition-colors">This
+                                Month</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-[10px] font-bold uppercase text-slate-500">Sort by:</span>
+                        <div class="relative">
+                            <select
+                                class="appearance-none bg-slate-200 dark:bg-slate-800 border-none rounded-lg py-1.5 pl-3 pr-10 text-xs font-semibold focus:ring-1 focus:ring-primary cursor-pointer text-slate-700 dark:text-slate-300">
+                                <option>Latest</option>
+                                <option>Hot/Trending</option>
+                                <option>Most Commented</option>
+                            </select>
+                            <span
+                                class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-sm pointer-events-none text-slate-500">expand_more</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Article Cards -->
-                    <div th:each="article : ${newsList}"
-                        class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-all flex flex-col">
-                        <a th:href="@{${langPrefix} + #{path.news} + '/' + ${article.slug}}"
-                            class="block h-full flex flex-col">
-                            <div class="aspect-video overflow-hidden relative">
+                <!-- News Feed List -->
+                <div class="space-y-6">
+                    <!-- Article Cards (Skipping the first one which is featured) -->
+                    <div th:each="article, iterStat : ${newsList}" th:if="${iterStat.index > 0}"
+                        class="flex flex-col sm:flex-row gap-6 p-4 rounded-xl border border-primary/5 dark:border-primary/10 hover:border-primary/40 transition-all dark:bg-slate-900/50 group">
+                        <a th:href="@{${langPrefix} + #{path.news} + '/' + ${article.slug}}" class="contents">
+                            <div class="sm:w-1/3 aspect-[4/3] rounded-lg overflow-hidden shrink-0">
                                 <img th:src="${article.thumbnailUrl}"
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform"
                                     alt="Thumbnail" />
-                                <span
-                                    class="absolute top-2 left-2 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider"
-                                    th:if="${article.categoryCode}" th:text="${article.categoryCode}">Category</span>
                             </div>
-                            <div class="p-5 flex-grow flex flex-col">
-                                <div class="flex items-center gap-2 text-[10px] text-slate-500 mb-2">
-                                    <span class="material-symbols-outlined text-sm">calendar_today</span>
-                                    <span
-                                        th:text="${#temporals.format(article.publishedAt, 'MMM dd, yyyy')}">Date</span>
-                                </div>
-                                <h3 class="font-bold text-base mb-3 group-hover:text-primary transition-colors line-clamp-2 text-slate-900 dark:text-white"
-                                    th:text="${article.title}">Title</h3>
-                                <p class="text-xs text-slate-500 line-clamp-3 mb-4 flex-grow"
-                                    th:text="${#strings.abbreviate(article.content, 100)}">Content...</p>
-
-                                <div
-                                    class="mt-auto flex items-center gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                    <div class="size-6 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                                        <img th:if="${article.authorImageUrl}" th:src="${article.authorImageUrl}"
-                                            class="w-full h-full object-cover" />
+                            <div class="flex flex-col justify-between flex-1">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[10px] font-bold tracking-widest uppercase text-primary"
+                                            th:text="${article.categoryCode} ?: 'News'">Market</span>
+                                        <span class="text-xs text-slate-500"
+                                            th:text="${#temporals.format(article.publishedAt, 'MMM dd, HH:mm')}">5 mins
+                                            ago</span>
                                     </div>
-                                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-400"
-                                        th:text="${article.authorName} ?: 'CryptoPulse Team'">Author</span>
+                                    <h3 class="text-xl font-bold mb-2 hover:text-primary transition-colors cursor-pointer text-slate-900 dark:text-white"
+                                        th:text="${article.title}">Title</h3>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2"
+                                        th:text="${#strings.abbreviate(article.content, 150)}">Content...</p>
+                                </div>
+                                <div class="flex items-center justify-between mt-4">
+                                    <div class="flex items-center gap-2">
+                                        <div
+                                            class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+                                            <img th:if="${article.authorImageUrl}" th:src="${article.authorImageUrl}"
+                                                class="w-full h-full object-cover">
+                                            <span th:unless="${article.authorImageUrl}"
+                                                class="material-symbols-outlined text-primary text-xs">person</span>
+                                        </div>
+                                        <span class="text-xs font-semibold text-slate-600 dark:text-slate-400"
+                                            th:text="${article.authorName} ?: 'CryptoPulse Team'">Author</span>
+                                    </div>
+                                    <span
+                                        class="text-xs font-bold text-primary flex items-center gap-1 hover:underline">
+                                        Read More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                    </span>
                                 </div>
                             </div>
                         </a>
                     </div>
                 </div>
 
-                <!-- Pagination (Mockup) -->
+                <!-- Pagination -->
                 <div class="mt-12 flex justify-center gap-2">
                     <button
                         class="size-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 hover:border-primary hover:text-primary transition-all">
@@ -81,7 +147,84 @@
                         <span class="material-symbols-outlined">chevron_right</span>
                     </button>
                 </div>
-            </div>
+            </section>
+
+            <!-- Right Sidebar Widgets -->
+            <aside class="lg:col-span-3 space-y-8">
+                <!-- Trending Topics -->
+                <div class="bg-slate-100 dark:bg-slate-900 rounded-xl p-6 border border-primary/10">
+                    <h3 class="text-sm font-bold uppercase text-slate-500 mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-lg">trending_up</span> Trending Topics
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <a class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold hover:bg-primary hover:text-white transition-all"
+                            href="#">#BitcoinETFs</a>
+                        <a class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold hover:bg-primary hover:text-white transition-all"
+                            href="#">#FED</a>
+                        <a class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold hover:bg-primary hover:text-white transition-all"
+                            href="#">#AIChips</a>
+                        <a class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold hover:bg-primary hover:text-white transition-all"
+                            href="#">#Halving2024</a>
+                        <a class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold hover:bg-primary hover:text-white transition-all"
+                            href="#">#Layer2</a>
+                        <a class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold hover:bg-primary hover:text-white transition-all"
+                            href="#">#NFTs</a>
+                    </div>
+                </div>
+                <!-- Most Read List -->
+                <div class="bg-slate-100 dark:bg-slate-900 rounded-xl p-6 border border-primary/10">
+                    <h3 class="text-sm font-bold uppercase text-slate-500 mb-4">Most Read</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-4 group cursor-pointer">
+                            <span
+                                class="text-2xl font-black text-slate-300 dark:text-slate-800 italic group-hover:text-primary transition-colors">01</span>
+                            <div>
+                                <h4
+                                    class="text-sm font-bold group-hover:text-primary transition-colors text-slate-900 dark:text-white">
+                                    Is the Bull Market Just Starting? Analysis of On-Chain Data</h4>
+                                <span class="text-[10px] text-slate-500 uppercase mt-1 inline-block">Analysis</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 group cursor-pointer">
+                            <span
+                                class="text-2xl font-black text-slate-300 dark:text-slate-700 italic group-hover:text-primary transition-colors">02</span>
+                            <div>
+                                <h4
+                                    class="text-sm font-bold group-hover:text-primary transition-colors text-slate-900 dark:text-white">
+                                    Top 5 Altcoins to Watch in the Next Quarter</h4>
+                                <span class="text-[10px] text-slate-500 uppercase mt-1 inline-block">Markets</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 group cursor-pointer">
+                            <span
+                                class="text-2xl font-black text-slate-300 dark:text-slate-700 italic group-hover:text-primary transition-colors">03</span>
+                            <div>
+                                <h4
+                                    class="text-sm font-bold group-hover:text-primary transition-colors text-slate-900 dark:text-white">
+                                    SEC vs Crypto: The Legal Battles Defining the Future</h4>
+                                <span class="text-[10px] text-slate-500 uppercase mt-1 inline-block">Regulation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Newsletter Signup -->
+                <div class="bg-primary rounded-xl p-6 text-white shadow-lg shadow-primary/20">
+                    <span class="material-symbols-outlined text-4xl mb-4">mail_outline</span>
+                    <h3 class="text-xl font-bold mb-2">Market Insider</h3>
+                    <p class="text-sm text-primary-100 mb-6 leading-relaxed">Get the most important financial and crypto
+                        news delivered straight to your inbox every morning.</p>
+                    <div class="space-y-3">
+                        <input
+                            class="w-full bg-white/10 border-white/20 rounded-lg px-4 py-2.5 text-sm placeholder:text-white/60 focus:ring-white/50 focus:border-white"
+                            placeholder="Your email address" type="email" />
+                        <button
+                            class="w-full bg-white text-primary font-bold py-2.5 rounded-lg text-sm hover:bg-slate-100 transition-all">Subscribe
+                            Now</button>
+                    </div>
+                    <p class="text-[10px] text-white/50 mt-4 text-center">Unsubscribe anytime. Your data is protected.
+                    </p>
+                </div>
+            </aside>
         </div>
     </main>
 
